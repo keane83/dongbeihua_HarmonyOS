@@ -1,0 +1,56 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/keane/.ohos/config/default_DongBeiHua_WVvHSSuQpKnV4DgbF5D0KMlkPPaXTtQr00uYnJB0rrw=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001A3C7BEE30ACF918A45D7BED192195C49CF9461CF3E40D3E4A237E52D6112A7990B9644C511D02",
+          "profile": "/Users/keane/.ohos/config/default_DongBeiHua_WVvHSSuQpKnV4DgbF5D0KMlkPPaXTtQr00uYnJB0rrw=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/keane/.ohos/config/default_DongBeiHua_WVvHSSuQpKnV4DgbF5D0KMlkPPaXTtQr00uYnJB0rrw=.p12",
+          "storePassword": "0000001A4AE516D9B7B237D10B51310BEE221E9CA984D8DD7C77655B7909260A8708FB8E8CBB38524D6D"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "5.0.5(17)",
+        "compatibleSdkVersion": "5.0.5(17)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

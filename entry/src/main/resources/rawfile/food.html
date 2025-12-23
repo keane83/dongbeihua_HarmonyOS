@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东北美食文化</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-brown: #8B4513;
+            --light-beige: #F5F5DC;
+            --accent-orange: #D2691E;
+            --dark-brown: #654321;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --border-color: #D2B48C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-beige);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 70px;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+        }
+        
+        /* 状态栏 */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            background-color: var(--primary-brown);
+            color: white;
+            font-size: 14px;
+        }
+        
+        /* 标题区域 */
+        .header {
+            background: linear-gradient(135deg, var(--primary-brown) 0%, var(--dark-brown) 100%);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* 今日特色 */
+        .featured-section {
+            background: var(--card-bg);
+            border-radius: 15px;
+            margin: 20px 15px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-brown);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 8px;
+            color: var(--accent-orange);
+        }
+        
+        .featured-food {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .food-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-orange) 0%, var(--primary-brown) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            margin-right: 15px;
+        }
+        
+        .food-info {
+            flex: 1;
+        }
+        
+        .food-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--dark-brown);
+            margin-bottom: 5px;
+        }
+        
+        .food-pinyin {
+            font-size: 14px;
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+        }
+        
+        .food-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        
+        .food-example {
+            font-size: 13px;
+            font-style: italic;
+            color: var(--text-light);
+            background: rgba(210, 180, 140, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-orange);
+        }
+        
+        .food-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .action-btn {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: none;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-share {
+            background: rgba(139, 69, 19, 0.1);
+            color: var(--primary-brown);
+        }
+        
+        .btn-favorite {
+            background: rgba(210, 105, 30, 0.1);
+            color: var(--accent-orange);
+        }
+        
+        /* 分类导航 */
+        .category-nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 15px;
+        }
+        
+        .category-item {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-item:active {
+            transform: scale(0.95);
+            background: rgba(139, 69, 19, 0.05);
+        }
+        
+        .category-icon {
+            font-size: 24px;
+            color: var(--primary-brown);
+            margin-bottom: 8px;
+        }
+        
+        .category-text {
+            font-size: 12px;
+            color: var(--text-dark);
+        }
+        
+        /* 美食展示区 */
+        .foods-section {
+            margin: 20px 15px;
+        }
+        
+        .foods-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .food-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+        
+        .food-card-image {
+            height: 120px;
+            background: linear-gradient(135deg, var(--accent-orange) 0%, var(--primary-brown) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+        }
+        
+        .food-card-content {
+            padding: 15px;
+        }
+        
+        .food-card-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--dark-brown);
+            margin-bottom: 5px;
+        }
+        
+        .food-card-desc {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+        
+        .food-card-region {
+            font-size: 10px;
+            color: var(--accent-orange);
+            margin-top: 8px;
+            display: inline-block;
+            padding: 3px 8px;
+            background: rgba(210, 105, 30, 0.1);
+            border-radius: 10px;
+        }
+        
+        /* 文化特色 */
+        .culture-section {
+            background: var(--card-bg);
+            border-radius: 15px;
+            margin: 20px 15px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+        }
+        
+        .culture-content {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .culture-content p {
+            margin-bottom: 15px;
+        }
+        
+        .culture-highlight {
+            background: rgba(210, 180, 140, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 3px solid var(--accent-orange);
+            font-style: italic;
+        }
+        
+        /* 底部导航 */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 10px 0;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 5px 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:active {
+            background: rgba(139, 69, 19, 0.1);
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 3px;
+            color: var(--text-light);
+        }
+        
+        .nav-text {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .nav-active {
+            background: rgba(139, 69, 19, 0.15);
+        }
+        
+        .nav-active .nav-icon,
+        .nav-active .nav-text {
+            color: var(--primary-brown);
+            font-weight: bold;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 350px) {
+            .foods-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-nav {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 状态栏 -->
+    <div class="status-bar">
+        <div class="time">02:26</div>
+        <div class="battery">100%</div>
+    </div>
+    
+    <div class="container">
+        <!-- 标题区域 -->
+        <div class="header">
+            <h1>东北美食文化</h1>
+            <p>白山黑水间的饮食智慧</p>
+        </div>
+        
+        <!-- 今日特色 -->
+        <div class="featured-section">
+            <div class="section-title">
+                <i class="fas fa-utensils"></i> 今日东北美食
+            </div>
+            
+            <div class="featured-food">
+                <div class="food-image">
+                    <i class="fas fa-drumstick-bite"></i>
+                </div>
+                <div class="food-info">
+                    <div class="food-name">锅包肉</div>
+                    <div class="food-pinyin">guō bāo ròu</div>
+                    <div class="food-desc">外酥里嫩，酸甜可口，东北菜的代表作</div>
+                    <div class="food-example">"这家店的锅包肉做得真地道，外酥里嫩，酸甜适中。"</div>
+                </div>
+            </div>
+            
+            <div class="food-actions">
+                <button class="action-btn btn-share">
+                    <i class="fas fa-share-alt"></i> 分享
+                </button>
+                <button class="action-btn btn-favorite">
+                    <i class="fas fa-heart"></i> 收藏
+                </button>
+            </div>
+        </div>
+        
+        <!-- 分类导航 -->
+        <div class="category-nav">
+            <div class="category-item">
+                <div class="category-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <div class="category-text">经典美食</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="category-text">黑龙江特色</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <i class="fas fa-mountain"></i>
+                </div>
+                <div class="category-text">吉林特色</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">
+                    <i class="fas fa-water"></i>
+                </div>
+                <div class="category-text">辽宁特色</div>
+            </div>
+        </div>
+        
+        <!-- 美食展示区 -->
+        <div class="foods-section">
+            <div class="section-title">
+                <i class="fas fa-th-large"></i> 美食展示专区
+            </div>
+            
+            <div class="foods-grid">
+                <!-- 猪肉炖粉条 -->
+                <div class="food-card">
+                    <div class="food-card-image">
+                        <i class="fas fa-carrot"></i>
+                    </div>
+                    <div class="food-card-content">
+                        <div class="food-card-name">猪肉炖粉条</div>
+                        <div class="food-card-desc">东北家常炖菜，猪肉香醇，粉条Q弹，汤汁浓郁</div>
+                        <span class="food-card-region">黑龙江特色</span>
+                    </div>
+                </div>
+                
+                <!-- 白肉血肠 -->
+                <div class="food-card">
+                    <div class="food-card-image">
+                        <i class="fas fa-egg"></i>
+                    </div>
+                    <div class="food-card-content">
+                        <div class="food-card-name">白肉血肠</div>
+                        <div class="food-card-desc">满族传统菜肴，猪肉香嫩，血肠爽滑</div>
+                        <span class="food-card-region">吉林特色</span>
+                    </div>
+                </div>
+                
+                <!-- 小鸡炖蘑菇 -->
+                <div class="food-card">
+                    <div class="food-card-image">
+                        <i class="fas fa-drumstick-bite"></i>
+                    </div>
+                    <div class="food-card-content">
+                        <div class="food-card-name">小鸡炖蘑菇</div>
+                        <div class="food-card-desc">选用东北小笨鸡和野生榛蘑，鲜香浓郁</div>
+                        <span class="food-card-region">辽宁特色</span>
+                    </div>
+                </div>
+                
+                <!-- 地三鲜 -->
+                <div class="food-card">
+                    <div class="food-card-image">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="food-card-content">
+                        <div class="food-card-name">地三鲜</div>
+                        <div class="food-card-desc">土豆、茄子、青椒三种地产蔬菜，虽为素菜却味道浓郁</div>
+                        <span class="food-card-region">经典美食</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 文化特色 -->
+        <div class="culture-section">
+            <div class="section-title">
+                <i class="fas fa-book-open"></i> 饮食文化特色
+            </div>
+            
+            <div class="culture-content">
+                <p>东北饮食文化是在特定的自然环境和历史背景下形成的。东北地区冬季漫长寒冷，夏季短暂凉爽，这种气候条件决定了东北饮食的特点：高热量、耐储存、制作简单。</p>
+                
+                <div class="culture-highlight">
+                    "在东北，自制'大冰箱'拢共分几步？答案是：走出门，就能获得一个天然'大冰箱'。"
+                </div>
+                
+                <p>东北菜讲究一菜多味、咸甜分明、用料广泛、火候足、滋味浓郁。烹调方法长于熘、爆、扒、炸、烧、蒸、炖，以熘、炸、酱、炖为主要特点。</p>
+                
+                <p>东北是一个多民族聚居地，满族、朝鲜族、蒙古族等少数民族与汉族共同生活，各民族饮食文化相互融合。同时，东北地处东北亚中心，受俄罗斯、朝鲜、日本等邻国饮食文化影响，形成了独具特色的饮食风格。</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 底部导航 -->
+    <div class="bottom-nav">
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-home"></i></div>
+            <div class="nav-text">首页</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-gamepad"></i></div>
+            <div class="nav-text">挑战</div>
+        </div>
+        <div class="nav-item nav-active">
+            <div class="nav-icon"><i class="fas fa-utensils"></i></div>
+            <div class="nav-text">美食</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"><i class="fas fa-laugh-beam"></i></div>
+            <div class="nav-text">段子</div>
+        </div>
+    </div>
+
+    <script>
+        // 分类导航点击事件
+        document.querySelectorAll('.category-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const category = this.querySelector('.category-text').textContent;
+                alert(`切换到 ${category} 分类`);
+                // 实际应用中这里会加载对应分类的美食数据
+            });
+        });
+        
+        // 分享功能
+        document.querySelector('.btn-share').addEventListener('click', function() {
+            alert('分享东北美食：锅包肉');
+            // 实际应用中这里会调用分享API
+        });
+        
+        // 收藏功能
+        let isFavorited = false;
+        document.querySelector('.btn-favorite').addEventListener('click', function() {
+            isFavorited = !isFavorited;
+            if (isFavorited) {
+                this.innerHTML = '<i class="fas fa-heart" style="color:red"></i> 已收藏';
+                alert('已收藏锅包肉');
+            } else {
+                this.innerHTML = '<i class="fas fa-heart"></i> 收藏';
+                alert('已取消收藏锅包肉');
+            }
+        });
+        
+        // 美食卡片点击事件
+        document.querySelectorAll('.food-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const foodName = this.querySelector('.food-card-name').textContent;
+                alert(`查看 ${foodName} 的详细信息`);
+                // 实际应用中这里会跳转到美食详情页面
+            });
+        });
+    </script>
+</body>
+</html>

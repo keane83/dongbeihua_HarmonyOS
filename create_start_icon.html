@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东北话App启动图标设计</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .icon-container {
+            width: 1024px;
+            height: 1024px;
+            background: linear-gradient(135deg, #6a2910 0%, #cf3a09 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .snowflake {
+            position: absolute;
+            color: white;
+            font-size: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        .snowflake:nth-child(1) { top: 10px; left: 20px; animation-delay: 0s; }
+        .snowflake:nth-child(2) { top: 15px; right: 25px; animation-delay: 0.5s; }
+        .snowflake:nth-child(3) { bottom: 20px; left: 15px; animation-delay: 1s; }
+        .snowflake:nth-child(4) { bottom: 15px; right: 20px; animation-delay: 1.5s; }
+        
+        .main-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+        
+        .sub-text {
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(255,255,255,0.9);
+            font-size: 12px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+        
+        .traditional-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1) 2px, transparent 2px),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 2px, transparent 2px),
+                radial-gradient(circle at 40% 60%, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px, 25px 25px, 20px 20px;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(180deg); }
+        }
+        
+        .description {
+            text-align: center;
+            max-width: 400px;
+            color: #333;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: transform 0.2s;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>东北话App启动图标</h1>
+
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <label>预设尺寸：</label>
+            <select id="presetSelect" style="padding:6px 10px; border-radius:8px;">
+                <option value="1024">1024 x 1024</option>
+                <option value="512">512 x 512</option>
+                <option value="256">256 x 256</option>
+                <option value="144">144 x 144</option>
+            </select>
+            <label style="margin-left:8px;">自定义宽：</label>
+            <input id="widthInput" type="number" value="1024" min="64" max="4096" step="1" style="width:90px; padding:6px 8px; border-radius:8px;">
+            <label style="margin-left:8px;">自定义高：</label>
+            <input id="heightInput" type="number" value="1024" min="64" max="4096" step="1" style="width:90px; padding:6px 8px; border-radius:8px;">
+            <button id="applySizeBtn" class="download-btn" style="padding:8px 14px;">应用尺寸</button>
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:8px;">
+            <label>主标题：</label>
+            <input id="mainTextInput" type="text" value="东北话" maxlength="30" style="width:260px; padding:6px 8px; border-radius:8px;">
+            <label style="margin-left:8px;">副标题：</label>
+            <input id="subTextInput" type="text" value="DONG BEI HUA" maxlength="50" style="width:320px; padding:6px 8px; border-radius:8px;">
+            <button id="applyTextBtn" class="download-btn" style="padding:8px 14px;">应用文字</button>
+        </div>
+        
+        <div class="icon-container">
+            <div class="traditional-pattern"></div>
+            <div class="snowflake">❄️</div>
+            <div class="snowflake">❄️</div>
+            <div class="snowflake">❄️</div>
+            <div class="snowflake">❄️</div>
+            <div class="main-text">东北话</div>
+            <div class="sub-text">DONG BEI HUA</div>
+        </div>
+        
+        <div class="description">
+            <h3>设计说明</h3>
+            <p id="sizeTip">• 尺寸：1024 x 1024 像素（默认）</p>
+            <p>• 渐变背景：蓝紫色渐变，体现东北的冰雪特色</p>
+            <p>• 雪花元素：四个旋转的雪花，象征东北的冬季</p>
+            <p>• 主文字：中文"东北话"，突出应用主题</p>
+            <p>• 副文字：英文"DONG BEI HUA"，国际化标识</p>
+            <p>• 传统纹样：背景装饰，增加文化底蕴</p>
+        </div>
+        
+        <button class="download-btn" onclick="downloadIcon()">生成图标</button>
+    </div>
+
+    <script>
+        function downloadIcon() {
+            const mainText = (document.getElementById('mainTextInput').value || '').trim();
+            const subText = (document.getElementById('subTextInput').value || '').trim();
+            const widthVal = Math.max(64, Math.min(4096, parseInt(document.getElementById('widthInput').value || '1024', 10)));
+            const heightVal = Math.max(64, Math.min(4096, parseInt(document.getElementById('heightInput').value || '1024', 10)));
+
+            const size = Math.min(widthVal, heightVal); // 强制正方形导出
+
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // 创建渐变背景
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#6a2910');
+            gradient.addColorStop(1, '#cf3a09');
+            
+            // 绘制背景
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // 绘制圆角
+            ctx.globalCompositeOperation = 'destination-in';
+            ctx.beginPath();
+            const radius = Math.round(size * 0.06);
+            ctx.roundRect(0, 0, size, size, radius);
+            ctx.fill();
+            ctx.globalCompositeOperation = 'source-over';
+            
+            // 绘制传统纹样
+            ctx.fillStyle = 'rgba(255,255,255,0.1)';
+            const step = Math.max(16, Math.round(size / 34));
+            const dotR = Math.max(1, Math.round(size * 0.002));
+            for (let i = 0; i < size; i += step) {
+                for (let j = 0; j < size; j += step) {
+                    ctx.beginPath();
+                    ctx.arc(i, j, dotR, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            // // 绘制雪花
+            // ctx.fillStyle = 'white';
+            // ctx.font = '20px Arial';
+            // ctx.textAlign = 'center';
+            // ctx.textBaseline = 'middle';
+            
+            // const snowflakes = ['❄️', '❄️', '❄️', '❄️'];
+            // const positions = [
+            //     {x: 30, y: 30},
+            //     {x: 114, y: 35},
+            //     {x: 25, y: 114},
+            //     {x: 119, y: 109}
+            // ];
+            
+            // positions.forEach((pos, index) => {
+            //     ctx.fillText(snowflakes[index], pos.x, pos.y);
+            // });
+            
+            // 绘制主文字
+            // 自动适配文字大小
+            function fitFontPx(ctx, text, isBold, targetWidth, maxPx, minPx) {
+                let px = maxPx;
+                while (px > minPx) {
+                    ctx.font = (isBold ? 'bold ' : '') + px + 'px Arial';
+                    const w = ctx.measureText(text).width;
+                    if (w <= targetWidth) break;
+                    px -= Math.max(1, Math.round(maxPx * 0.02));
+                }
+                return Math.max(minPx, px);
+            }
+
+            ctx.fillStyle = 'white';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.strokeStyle = 'rgba(0,0,0,0.35)';
+            ctx.lineWidth = Math.max(2, Math.round(size * 0.01));
+
+            const mainTargetW = Math.round(size * 0.86);
+            const subTargetW  = Math.round(size * 0.86);
+            const mainFont = fitFontPx(ctx, mainText, true,  mainTargetW, Math.round(size * 0.36), Math.round(size * 0.12));
+            const subFont  = fitFontPx(ctx, subText,  false, subTargetW,  Math.round(size * 0.22), Math.round(size * 0.08));
+
+            ctx.font = 'bold ' + mainFont + 'px Arial';
+            ctx.strokeText(mainText, size / 2, size * 0.46);
+            ctx.fillText(mainText,  size / 2, size * 0.46);
+            
+            // 绘制副文字
+            ctx.font = subFont + 'px Arial';
+            ctx.strokeText(subText, size / 2, size * 0.64);
+            ctx.fillText(subText,  size / 2, size * 0.64);
+            
+            // 下载图片
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'startIcon.png';
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
+        
+        // 添加roundRect方法支持
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, width, height, radius) {
+                this.beginPath();
+                this.moveTo(x + radius, y);
+                this.lineTo(x + width - radius, y);
+                this.quadraticCurveTo(x + width, y, x + width, y + radius);
+                this.lineTo(x + width, y + height - radius);
+                this.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                this.lineTo(x + radius, y + height);
+                this.quadraticCurveTo(x, y + height, x, y + height - radius);
+                this.lineTo(x, y + radius);
+                this.quadraticCurveTo(x, y, x + radius, y);
+                this.closePath();
+            };
+        }
+
+        // 交互：应用尺寸并更新预览与说明
+        const presetSelect = document.getElementById('presetSelect');
+        const widthInput = document.getElementById('widthInput');
+        const heightInput = document.getElementById('heightInput');
+        const applyBtn = document.getElementById('applySizeBtn');
+        const iconContainer = document.querySelector('.icon-container');
+        const sizeTip = document.getElementById('sizeTip');
+        const previewMain = document.querySelector('.main-text');
+        const previewSub = document.querySelector('.sub-text');
+        const mainTextInput = document.getElementById('mainTextInput');
+        const subTextInput = document.getElementById('subTextInput');
+        const applyTextBtn = document.getElementById('applyTextBtn');
+
+        function applySizeFromInputs() {
+            const w = Math.max(64, Math.min(4096, parseInt(widthInput.value || '1024', 10)));
+            const h = Math.max(64, Math.min(4096, parseInt(heightInput.value || '1024', 10)));
+            // 预览保持正方形，以较小边为准
+            const previewSize = Math.min(w, h);
+            iconContainer.style.width = previewSize + 'px';
+            iconContainer.style.height = previewSize + 'px';
+            // 预览文字自适应字号与位置
+            const previewMainFont = Math.round(previewSize * 0.22);
+            const previewSubFont = Math.round(previewSize * 0.11);
+            if (previewMain) {
+                previewMain.style.fontSize = previewMainFont + 'px';
+                previewMain.style.top = '46%';
+                previewMain.textContent = (mainTextInput.value || '东北话').trim();
+            }
+            if (previewSub) {
+                previewSub.style.fontSize = previewSubFont + 'px';
+                previewSub.style.top = '64%';
+                previewSub.textContent = (subTextInput.value || 'DONG BEI HUA').trim();
+            }
+            sizeTip.textContent = `• 尺寸：${w} x ${h} 像素（导出按较小边裁为正方形 ${previewSize}）`;
+        }
+
+        presetSelect.addEventListener('change', function() {
+            const v = parseInt(presetSelect.value, 10);
+            widthInput.value = String(v);
+            heightInput.value = String(v);
+            applySizeFromInputs();
+        });
+
+        applyBtn.addEventListener('click', function() {
+            applySizeFromInputs();
+        });
+
+        function applyTextToPreview() {
+            if (previewMain) previewMain.textContent = (mainTextInput.value || '东北话').trim();
+            if (previewSub)  previewSub.textContent  = (subTextInput.value  || 'DONG BEI HUA').trim();
+            applySizeFromInputs(); // 同步字体大小
+        }
+
+        applyTextBtn.addEventListener('click', applyTextToPreview);
+        mainTextInput.addEventListener('input', applyTextToPreview);
+        subTextInput.addEventListener('input', applyTextToPreview);
+
+        // 初始化
+        applySizeFromInputs();
+    </script>
+</body>
+</html>

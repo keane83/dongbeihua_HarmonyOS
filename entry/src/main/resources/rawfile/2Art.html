@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>二人转文化 - 东北民间艺术瑰宝</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-red: #be3f28;
+            --accent-gold: #D4AF37;
+            --dark-red: #6a261a;
+            --light-beige: #F5F5DC;
+            --text-dark: #333;
+            --text-light: #fff;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a361a 0%, var(--primary-red) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(to bottom, var(--dark-red), var(--primary-red));
+            color: var(--text-light);
+            padding: 20px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        
+        .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-align : center;
+        }
+        
+        /* 导航栏 */
+        nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            background: rgba(0, 0, 0, 0.2);
+            margin-top: 10px;
+        }
+        
+        .nav-item {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .nav-item.active {
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+        
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: var(--accent-gold);
+        }
+        
+        /* 内容区域 */
+        .content-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            color: var(--text-dark);
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--accent-gold);
+        }
+        
+        .intro-text {
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        /* 卡片样式 */
+        .feature-card {
+            background: var(--light-beige);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-red);
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            color: var(--primary-red);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* 历史时间线 */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            margin-top: 20px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary-red);
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            border: 2px solid var(--primary-red);
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-bottom: 5px;
+        }
+        
+        /* 艺术特点 */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .feature-item {
+            background: rgba(139, 0, 0, 0.05);
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid rgba(139, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            margin-bottom: 8px;
+        }
+        
+        .feature-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--primary-red);
+        }
+        
+        /* 经典剧目 */
+        .play-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .play-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-gold);
+        }
+        
+        .play-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .play-info {
+            flex: 1;
+        }
+        
+        .play-title {
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        
+        .play-desc {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        /* 底部导航 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            background: var(--dark-red);
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+            padding: 5px;
+        }
+        
+        .nav-btn.active {
+            color: var(--accent-gold);
+        }
+        
+        .nav-icon {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+        
+        /* 装饰元素 */
+        .fan-decoration {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .fan-1 {
+            top: 10%;
+            left: -20px;
+        }
+        
+        .fan-2 {
+            bottom: 20%;
+            right: -20px;
+        }
+        
+        /* 响应式设计 */
+        @media (min-width: 400px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 装饰元素 -->
+    <div class="fan-decoration fan-1"></div>
+    <div class="fan-decoration fan-2"></div>
+    
+<!--    <header>-->
+<!--        <div class="container">-->
+<!--            <h1>二人转文化</h1>-->
+<!--            <p class="subtitle">东北民间艺术的瑰宝</p>-->
+<!--&lt;!&ndash;            <nav>&ndash;&gt;-->
+<!--&lt;!&ndash;                <div class="nav-item active">文化简介</div>&ndash;&gt;-->
+<!--&lt;!&ndash;                <div class="nav-item">艺术特点</div>&ndash;&gt;-->
+<!--&lt;!&ndash;                <div class="nav-item">经典剧目</div>&ndash;&gt;-->
+<!--&lt;!&ndash;                <div class="nav-item">传承发展</div>&ndash;&gt;-->
+<!--&lt;!&ndash;            </nav>&ndash;&gt;-->
+<!--        </div>-->
+<!--    </header>-->
+    
+    <div class="container">
+        <h1>二人转文化</h1>
+        <p class="subtitle">东北民间艺术的瑰宝</p>
+        <!-- 文化简介 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-book-open"></i> 文化简介</h2>
+            <p class="intro-text">二人转，又称小秧歌、双玩艺、蹦蹦，是一种独具特色的东北民间艺术形式，已有300多年历史。它融合了东北秧歌、莲花落、戏曲等艺术形式，2006年被列入国家级非物质文化遗产。</p>
+            
+            <div class="feature-card">
+                <div class="card-title"><i class="fas fa-history"></i> 历史渊源</div>
+                <p>二人转起源于清代初期，由关内汉族移民带来的中原文化与东北少数民族文化融合而成。最初是农民在农闲时的自娱自乐，后来发展成专业表演艺术。</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">清代初期</div>
+                    <div>二人转开始形成，称为"小秧歌"</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">19世纪</div>
+                    <div>吸收多种艺术形式，逐渐成熟</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1953年</div>
+                    <div>正式定名"二人转"，全国文艺界承认</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2006年</div>
+                    <div>列入国家级非物质文化遗产</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 艺术特点 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-theater-masks"></i> 艺术特点</h2>
+            <p class="intro-text">二人转艺术以"四功一绝"著称，即唱、说、扮、舞四项基本功和手绢、扇子等道具的特技表演。</p>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-microphone-alt"></i></div>
+                    <div class="feature-name">唱功</div>
+                    <div>九腔十八调，高亢红火，风趣幽默</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-comment-dots"></i></div>
+                    <div class="feature-name">说口</div>
+                    <div>插科打诨，机智灵活，语言生动</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-user"></i></div>
+                    <div class="feature-name">扮功</div>
+                    <div>一人演多角，神形兼备，以假乱真</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-dancing"></i></div>
+                    <div class="feature-name">舞功</div>
+                    <div>肩功、腰功、步法独特，腕子功精湛</div>
+                </div>
+            </div>
+            
+            <div class="feature-card" style="margin-top: 15px;">
+                <div class="card-title"><i class="fas fa-star"></i> 道具特技</div>
+                <p>手绢功和扇子功是二人转的绝活，表演者能让手绢旋转飞舞，扇子开合翻飞，形成独特的视觉效果。</p>
+            </div>
+        </div>
+        
+        <!-- 经典剧目 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-ticket-alt"></i> 经典剧目</h2>
+            <p class="intro-text">二人转传统剧目有300多个，以下是一些经典代表作：</p>
+            
+            <div class="play-list">
+                <div class="play-item">
+                    <div class="play-icon"><i class="fas fa-music"></i></div>
+                    <div class="play-info">
+                        <div class="play-title">《大西厢》</div>
+                        <div class="play-desc">改编自《西厢记》，表现张生与崔莺莺的爱情故事</div>
+                    </div>
+                </div>
+                <div class="play-item">
+                    <div class="play-icon"><i class="fas fa-music"></i></div>
+                    <div class="play-info">
+                        <div class="play-title">《回杯记》</div>
+                        <div class="play-desc">王二姐思念丈夫张廷秀的经典剧目</div>
+                    </div>
+                </div>
+                <div class="play-item">
+                    <div class="play-icon"><i class="fas fa-music"></i></div>
+                    <div class="play-info">
+                        <div class="play-title">《蓝桥会》</div>
+                        <div class="play-desc">表现青年男女坚贞爱情的经典剧目</div>
+                    </div>
+                </div>
+                <div class="play-item">
+                    <div class="play-icon"><i class="fas fa-music"></i></div>
+                    <div class="play-info">
+                        <div class="play-title">《马前泼水》</div>
+                        <div class="play-desc">讽刺嫌贫爱富的经典剧目</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 传承发展 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-seedling"></i> 传承发展</h2>
+            <p class="intro-text">二人转作为非物质文化遗产，正在通过各种方式进行保护和传承：</p>
+            
+            <div class="feature-card">
+                <div class="card-title"><i class="fas fa-graduation-cap"></i> 传承人培养</div>
+                <p>建立师徒传承制度，培养新一代二人转演员，确保技艺不失传。</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="card-title"><i class="fas fa-school"></i> 校园传承</div>
+                <p>在东北地区中小学开设二人转课程，让青少年了解和学习这一传统艺术。</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="card-title"><i class="fas fa-film"></i> 现代创新</div>
+                <p>结合现代舞台技术和表现手法，创作符合当代观众审美的新剧目。</p>
+            </div>
+        </div>
+    </div>
+    
+
+
+    <script>
+
+        
+        // 页面加载后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加触摸反馈效果
+            document.querySelectorAll('.nav-item, .nav-btn, .play-item').forEach(item => {
+                item.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                    this.style.opacity = '0.8';
+                });
+                
+                item.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                    this.style.opacity = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

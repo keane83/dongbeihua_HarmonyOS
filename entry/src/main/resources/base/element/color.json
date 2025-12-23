@@ -1,0 +1,92 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#FFECD2B7"
+    },
+    {
+      "name": "brand_red",
+      "value": "#FF6B6B"
+    },
+    {
+      "name": "brand_red_dark",
+      "value": "#E53E3E"
+    },
+    {
+      "name": "brand_gold",
+      "value": "#FFD93D"
+    },
+    {
+      "name": "small_card_bg",
+      "value": "#FFECD2B7"
+    },
+    {
+      "name": "card_bg",
+      "value": "#E66E2203"
+    },
+    {
+      "name": "CultureCard_bg",
+      "value": "#E66E2203"
+    },
+    {
+      "name": "section_bg",
+      "value": "#FFECD2B7"
+    },
+    {
+      "name": "text_primary",
+      "value": "#FFF1D7C1"
+    },
+    {
+      "name": "text_secondary",
+      "value": "#E66E2203"
+    },
+    {
+      "name": "bg_third",
+      "value": "#FF28755B"
+    },
+    {
+      "name": "bg_forth",
+      "value": "#FFE55858"
+    },
+    {
+      "name": "vibrant_pink",
+      "value": "#FF69B4"
+    },
+    {
+      "name": "cheerful_yellow",
+      "value": "#FFD93D"
+    },
+    {
+      "name": "bright_green",
+      "value": "#4ECDC4"
+    },
+    {
+      "name": "vibrant_purple",
+      "value": "#A78BFA"
+    },
+    {
+      "name": "soft_blue",
+      "value": "#74B9FF"
+    },
+    {
+      "name": "warm_coral",
+      "value": "#FF7675"
+    },
+    {
+      "name": "light_pink",
+      "value": "#FFE0E6"
+    },
+    {
+      "name": "light_yellow",
+      "value": "#FFF3CD"
+    },
+    {
+      "name": "light_green",
+      "value": "#D1FAE5"
+    },
+    {
+      "name": "light_purple",
+      "value": "#F3E8FF"
+    }
+  ]
+}

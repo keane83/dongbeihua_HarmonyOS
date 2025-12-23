@@ -1,0 +1,283 @@
+{
+  "idioms": [
+    {
+      "id": 1,
+      "front": "老太太上炕",
+      "back": "一撅一撅的",
+      "explanation": "形容人走路不稳，摇摇晃晃的样子",
+      "category": "日常生活",
+      "difficulty": 2,
+      "hint": "形容走路的样子"
+    },
+    {
+      "id": 2,
+      "front": "狗咬吕洞宾",
+      "back": "不识好人心",
+      "explanation": "比喻不识好歹，恩将仇报",
+      "category": "动物相关",
+      "difficulty": 3,
+      "hint": "和狗有关，形容人的行为"
+    },
+    {
+      "id": 3,
+      "front": "饺子皮儿",
+      "back": "薄皮儿大馅儿",
+      "explanation": "形容外表普通但内涵丰富",
+      "category": "食物相关",
+      "difficulty": 2,
+      "hint": "和食物有关"
+    },
+    {
+      "id": 4,
+      "front": "三九天穿裙子",
+      "back": "美丽冻人",
+      "explanation": "为了美丽而忍受寒冷",
+      "category": "天气相关",
+      "difficulty": 4,
+      "hint": "和天气、美丽有关"
+    },
+    {
+      "id": 5,
+      "front": "癞蛤蟆想吃天鹅肉",
+      "back": "痴心妄想",
+      "explanation": "比喻不切实际的幻想",
+      "category": "动物相关",
+      "difficulty": 3,
+      "hint": "和动物、幻想有关"
+    },
+    {
+      "id": 6,
+      "front": "猪八戒照镜子",
+      "back": "里外不是人",
+      "explanation": "形容处境尴尬，两面不讨好",
+      "category": "人物性格",
+      "difficulty": 4,
+      "hint": "和人物、处境有关"
+    },
+    {
+      "id": 7,
+      "front": "老虎屁股",
+      "back": "摸不得",
+      "explanation": "比喻不能轻易招惹的人或事",
+      "category": "动物相关",
+      "difficulty": 2,
+      "hint": "和老虎有关，形容危险"
+    },
+    {
+      "id": 8,
+      "front": "哑巴吃黄连",
+      "back": "有苦说不出",
+      "explanation": "形容有苦难言，无法表达",
+      "category": "人物性格",
+      "difficulty": 3,
+      "hint": "和说话、痛苦有关"
+    },
+    {
+      "id": 9,
+      "front": "热锅上的蚂蚁",
+      "back": "团团转",
+      "explanation": "形容非常着急，坐立不安",
+      "category": "动物相关",
+      "difficulty": 2,
+      "hint": "和蚂蚁、着急有关"
+    },
+    {
+      "id": 10,
+      "front": "井底之蛙",
+      "back": "见识短",
+      "explanation": "比喻见识狭窄，目光短浅",
+      "category": "动物相关",
+      "difficulty": 3,
+      "hint": "和青蛙、见识有关"
+    },
+    {
+      "id": 11,
+      "front": "画蛇添足",
+      "back": "多此一举",
+      "explanation": "比喻做了多余的事，反而有害无益",
+      "category": "动物相关",
+      "difficulty": 4,
+      "hint": "和蛇、多余有关"
+    },
+    {
+      "id": 12,
+      "front": "对牛弹琴",
+      "back": "白费劲",
+      "explanation": "比喻对不懂道理的人讲道理，白费口舌",
+      "category": "动物相关",
+      "difficulty": 3,
+      "hint": "和牛、音乐有关"
+    },
+    {
+      "id": 13,
+      "front": "马后炮",
+      "back": "事后诸葛亮",
+      "explanation": "比喻事后才发表意见或采取行动",
+      "category": "动物相关",
+      "difficulty": 4,
+      "hint": "和马、时间有关"
+    },
+    {
+      "id": 14,
+      "front": "猫哭老鼠",
+      "back": "假慈悲",
+      "explanation": "比喻假惺惺地表示同情",
+      "category": "动物相关",
+      "difficulty": 3,
+      "hint": "和猫、老鼠、假有关"
+    },
+    {
+      "id": 15,
+      "front": "杀鸡用牛刀",
+      "back": "大材小用",
+      "explanation": "比喻大材小用，不值得",
+      "category": "动物相关",
+      "difficulty": 4,
+      "hint": "和鸡、牛、大小有关"
+    },
+    {
+      "id": 16,
+      "front": "鸡蛋里挑骨头",
+      "back": "故意找茬",
+      "explanation": "比喻故意挑剔，找毛病",
+      "category": "食物相关",
+      "difficulty": 3,
+      "hint": "和鸡蛋、挑剔有关"
+    },
+    {
+      "id": 17,
+      "front": "肉包子打狗",
+      "back": "有去无回",
+      "explanation": "比喻一去不复返",
+      "category": "食物相关",
+      "difficulty": 2,
+      "hint": "和包子、狗有关"
+    },
+    {
+      "id": 18,
+      "front": "豆腐渣工程",
+      "back": "不结实",
+      "explanation": "比喻质量很差的工程",
+      "category": "食物相关",
+      "difficulty": 3,
+      "hint": "和豆腐、质量有关"
+    },
+    {
+      "id": 19,
+      "front": "吃不了兜着走",
+      "back": "后果严重",
+      "explanation": "比喻后果严重，难以承担",
+      "category": "食物相关",
+      "difficulty": 4,
+      "hint": "和吃、后果有关"
+    },
+    {
+      "id": 20,
+      "front": "萝卜青菜",
+      "back": "各有所爱",
+      "explanation": "比喻各人有各人的爱好",
+      "category": "食物相关",
+      "difficulty": 2,
+      "hint": "和蔬菜、爱好有关"
+    },
+    {
+      "id": 21,
+      "front": "雪中送炭",
+      "back": "及时雨",
+      "explanation": "比喻在别人困难时给予帮助",
+      "category": "天气相关",
+      "difficulty": 3,
+      "hint": "和雪、帮助有关"
+    },
+    {
+      "id": 22,
+      "front": "雷声大雨点小",
+      "back": "虚张声势",
+      "explanation": "比喻声势很大，实际行动很少",
+      "category": "天气相关",
+      "difficulty": 4,
+      "hint": "和雷、雨、声势有关"
+    },
+    {
+      "id": 23,
+      "front": "雨后春笋",
+      "back": "层出不穷",
+      "explanation": "比喻新事物大量涌现",
+      "category": "天气相关",
+      "difficulty": 3,
+      "hint": "和雨、春笋、新事物有关"
+    },
+    {
+      "id": 24,
+      "front": "风马牛不相及",
+      "back": "毫无关系",
+      "explanation": "比喻事物之间毫无关系",
+      "category": "天气相关",
+      "difficulty": 4,
+      "hint": "和风、马、牛、关系有关"
+    },
+    {
+      "id": 25,
+      "front": "晴天霹雳",
+      "back": "突如其来",
+      "explanation": "比喻突然发生的意外事件",
+      "category": "天气相关",
+      "difficulty": 3,
+      "hint": "和晴天、霹雳、突然有关"
+    },
+    {
+      "id": 26,
+      "front": "墙头草",
+      "back": "随风倒",
+      "explanation": "比喻没有主见，随波逐流的人",
+      "category": "人物性格",
+      "difficulty": 2,
+      "hint": "和草、风、性格有关"
+    },
+    {
+      "id": 27,
+      "front": "笑面虎",
+      "back": "笑里藏刀",
+      "explanation": "比喻表面和善，内心狠毒的人",
+      "category": "人物性格",
+      "difficulty": 4,
+      "hint": "和笑、虎、性格有关"
+    },
+    {
+      "id": 28,
+      "front": "纸老虎",
+      "back": "外强中干",
+      "explanation": "比喻外表强大，实际虚弱",
+      "category": "人物性格",
+      "difficulty": 3,
+      "hint": "和纸、虎、强弱有关"
+    },
+    {
+      "id": 29,
+      "front": "铁公鸡",
+      "back": "一毛不拔",
+      "explanation": "比喻非常吝啬的人",
+      "category": "人物性格",
+      "difficulty": 2,
+      "hint": "和铁、鸡、吝啬有关"
+    },
+    {
+      "id": 30,
+      "front": "老黄牛",
+      "back": "任劳任怨",
+      "explanation": "比喻勤勤恳恳，任劳任怨的人",
+      "category": "人物性格",
+      "difficulty": 3,
+      "hint": "和老、牛、勤劳有关"
+    }
+  ],
+  "categories": [
+    "全部",
+    "日常生活",
+    "动物相关",
+    "食物相关",
+    "天气相关",
+    "人物性格"
+  ],
+  "total_count": 30
+}

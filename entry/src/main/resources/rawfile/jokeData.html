@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东北话段子铺 - 创意互动版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #1E5631;
+            --accent-orange: #FF7F50;
+            --light-green: #A4DEA4;
+            --background: #F5F5F5;
+            --text-dark: #2E2E2E;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --border-color: #E0E0E0;
+            --shadow: 0 5px 15px rgba(30, 86, 49, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(164, 222, 164, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 127, 80, 0.1) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 15px 80px;
+        }
+
+        /* 创意头部设计 */
+        .creative-header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #2E8B57 100%);
+            color: white;
+            padding: 25px 0;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image:
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M20,20 Q40,5 60,20 T100,20 M20,50 Q40,35 60,50 T100,50 M20,80 Q40,65 60,80 T100,80" fill="none" stroke="white" stroke-width="2"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="none" stroke="white" stroke-width="2" stroke-dasharray="5,5"/></svg>');
+            background-size: 100px 100px, 80px 80px;
+            background-position: 0 0, 50px 50px;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: var(--accent-orange);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .tagline {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* 3D导航卡片 */
+        .nav-cards {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px 0;
+            perspective: 1000px;
+        }
+
+        .nav-card {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-5px) rotateX(10deg);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-card i {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: var(--primary-green);
+        }
+
+        .nav-card span {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* 动态搜索区域 */
+        .search-section {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .search-container {
+            display: flex;
+            position: relative;
+            z-index: 1;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 50px 15px 20px;
+            border-radius: 30px;
+            border: 2px solid transparent;
+            font-size: 16px;
+            background: var(--background);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 3px rgba(255, 127, 80, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus + .search-icon {
+            color: var(--accent-orange);
+        }
+
+        /* 分类筛选 - 卡片式设计 */
+        .category-filter {
+            display: flex;
+            overflow-x: auto;
+            padding: 15px 0;
+            gap: 10px;
+            margin-top: 10px;
+            scrollbar-width: none;
+        }
+
+        .category-filter::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-item {
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, var(--light-green) 0%, #C8E6C9 100%);
+            font-size: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .filter-item:hover::before {
+            left: 100%;
+        }
+
+        .filter-item.active {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #2E8B57 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(30, 86, 49, 0.3);
+        }
+
+        /* 创意段子卡片 */
+        .jokes-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .joke-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid var(--accent-orange);
+        }
+
+        .joke-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-green), var(--accent-orange));
+        }
+
+        .joke-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .joke-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .joke-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .title-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--accent-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .joke-category {
+            font-size: 12px;
+            color: var(--accent-orange);
+            background: rgba(255, 127, 80, 0.1);
+            padding: 5px 10px;
+            border-radius: 15px;
+        }
+
+        .joke-content {
+            font-size: 16px;
+            margin-bottom: 15px;
+            line-height: 1.7;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .joke-content::before {
+            content: """;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 40px;
+            color: var(--light-green);
+            line-height: 1;
+        }
+
+        .joke-dialect {
+            font-style: italic;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+            padding: 10px;
+            background: rgba(30, 86, 49, 0.05);
+            border-radius: 10px;
+            border-left: 3px solid var(--primary-green);
+        }
+
+        .joke-explanation {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 127, 80, 0.05);
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .joke-explanation::before {
+            content: "💡";
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .explanation-text {
+            margin-left: 30px;
+        }
+
+        .joke-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: none;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-like {
+            background: rgba(30, 86, 49, 0.1);
+            color: var(--primary-green);
+        }
+
+        .btn-like.liked {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .btn-share {
+            background: rgba(255, 127, 80, 0.1);
+            color: var(--accent-orange);
+        }
+
+        .btn-audio {
+            background: rgba(30, 86, 49, 0.1);
+            color: var(--primary-green);
+        }
+
+        .joke-stats {
+            font-size: 12px;
+            color: var(--text-light);
+            display: flex;
+            gap: 10px;
+        }
+
+        /* 创意底部 */
+        .creative-footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .footer-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            color: var(--primary-green);
+            font-size: 18px;
+        }
+
+        /* 加载动画 */
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .loading {
+            animation: pulse 1.5s infinite;
+        }
+
+        /* 响应式设计 */
+        @media (min-width: 768px) {
+            .jokes-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-cards {
+                gap: 25px;
+            }
+
+            .nav-card {
+                width: 90px;
+                height: 90px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1200px;
+            }
+
+            .jokes-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 创意头部 -->
+    <div class="creative-header">
+        <div class="header-bg"></div>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-laugh-beam"></i>
+                </div>
+                <span>东北话段子铺</span>
+            </div>
+            <p class="tagline">乐呵乐呵，感受东北话的幽默与魅力！</p>
+        </div>
+
+        <!-- 3D导航卡片 -->
+        <div class="nav-cards">
+            <div class="nav-card">
+                <i class="fas fa-fire"></i>
+                <span>热门</span>
+            </div>
+            <div class="nav-card">
+                <i class="fas fa-clock"></i>
+                <span>最新</span>
+            </div>
+            <div class="nav-card">
+                <i class="fas fa-star"></i>
+                <span>精选</span>
+            </div>
+            <div class="nav-card">
+                <i class="fas fa-random"></i>
+                <span>随机</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 搜索区域 -->
+    <div class="search-section">
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="搜搜有啥乐呵段子...">
+            <div class="search-icon">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+
+        <!-- 分类筛选 -->
+<!--        <div class="category-filter">-->
+<!--            <div class="filter-item active">全部</div>-->
+<!--            <div class="filter-item">日常生活</div>-->
+<!--            <div class="filter-item">幽默对话</div>-->
+<!--            <div class="filter-item">特色词汇</div>-->
+<!--            <div class="filter-item">经典老段</div>-->
+<!--            <div class="filter-item">新鲜热乎</div>-->
+<!--        </div>-->
+    </div>
+
+    <!-- 段子列表 -->
+    <div class="jokes-container" id="jokesContainer">
+        <!-- 段子卡片将通过JavaScript动态生成 -->
+    </div>
+
+    <!-- 创意底部 -->
+    <div class="creative-footer">
+        <div class="footer-icons">
+            <div class="footer-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="footer-icon">
+                <i class="fas fa-share-alt"></i>
+            </div>
+            <div class="footer-icon">
+                <i class="fas fa-comment"></i>
+            </div>
+        </div>
+        <p>东北话段子铺 · 乐呵乐呵没烦恼</p>
+    </div>
+</div>
+
+<script>
+    // 东北话段子数据
+    const jokesData = [
+        {
+            id: 1,
+            title: "加湿器不冒烟儿",
+            content: "东北室友第一次用南方加湿器，对着说明书研究半天，突然一拍大腿：'这玩意儿是不是坏了？我按半天，咋不出冒烟儿呢？'我过去一看 —— 他没加水，对着空机器喊了十分钟 '冒烟儿'。",
+            dialect: "冒烟儿：指水蒸气或烟雾",
+            explanation: "东北话中将水蒸气说成'冒烟儿'，体现了东北人形象生动的表达方式。",
+            category: "日常生活",
+            likes: 42,
+            shares: 15,
+            isLiked: false,
+            icon: "💨"
+        },
+        {
+            id: 2,
+            title: "买菜砍价",
+            content: "去东北菜市场买黄瓜，我：'老板，这黄瓜新鲜不？'老板拎起一根 '啪' 掰成两段：'你看这水儿！刚从地里薅的，鲜得能蹦高！不新鲜我给你退十倍钱 —— 前提是你敢等，我这摊儿下午就收。'",
+            dialect: "薅：拔，拽",
+            explanation: "东北人做生意直爽豪迈，用夸张的语言表达商品质量好。",
+            category: "幽默对话",
+            likes: 38,
+            shares: 22,
+            isLiked: false,
+            icon: "🥒"
+        },
+        {
+            id: 3,
+            title: "开车教学",
+            content: "东北大哥教我开车：'看见前面那车没？离它远点，瞅那样就不像会开的，别让他把咱带沟里。'过了会儿那车超了我们，大哥：'哎？他还敢超？算了，咱不跟傻子比脚底板儿。'",
+            dialect: "带沟里：带偏，误导；比脚底板儿：比速度",
+            explanation: "东北人说话幽默直白，常用形象比喻表达观点。",
+            category: "幽默对话",
+            likes: 56,
+            shares: 30,
+            isLiked: true,
+            icon: "🚗"
+        },
+        {
+            id: 4,
+            title: "冬天穿衣",
+            content: "我问东北同事：'你们这儿冬天穿多少层啊？'他掀起外套：'就这 —— 秋衣秋裤、毛衣毛裤、棉裤棉袄，外面再套个羽绒服。你别笑，冻透了那滋味，比被你对象骂俩小时还难受。'",
+            dialect: "冻透了：彻底冻僵",
+            explanation: "东北冬季严寒，当地人用幽默方式描述保暖的重要性。",
+            category: "日常生活",
+            likes: 29,
+            shares: 18,
+            isLiked: false,
+            icon: "🧥"
+        },
+        {
+            id: 5,
+            title: "超市瓜子",
+            content: "超市促销员扯嗓子喊：'走过路过别错过！咱家瓜子嘎嘎香，买三斤送唠嗑技巧！'我凑过去问：'大姐，瓜子还带教学啊？'大姐扒拉着瓜子堆：'老妹儿你瞅这瓜子——开口笑是会唠嗑的，闭口闷是蔫儿淘的，崩壳儿的最皮实！'",
+            dialect: "嘎嘎香：非常香；扒拉：翻动；蔫儿淘：表面安静实则调皮",
+            explanation: "东北人善于将日常生活变得有趣，连卖瓜子都能编出故事。",
+            category: "特色词汇",
+            likes: 67,
+            shares: 45,
+            isLiked: false,
+            icon: "🥜"
+        },
+        {
+            id: 6,
+            title: "医院趣事",
+            content: "大夫拍桌子：'小伙儿你这感冒不轻啊！回去多喝热水，少唠闲嗑！'我委屈巴巴：'大夫，我这不唠嗑难受啊！'大夫一拍桌子：'难受也得忍着！你这嗓子跟锈住的铁门似的，再唠就该哗啦散架了！'",
+            dialect: "唠闲嗑：闲聊；锈住的铁门：沙哑的嗓子",
+            explanation: "东北大夫用生动比喻叮嘱病人，既专业又不失幽默。",
+            category: "幽默对话",
+            likes: 41,
+            shares: 25,
+            isLiked: false,
+            icon: "🏥"
+        }
+    ];
+
+    // 生成段子卡片
+    function generateJokeCards(jokes) {
+        const container = document.getElementById('jokesContainer');
+        container.innerHTML = '';
+
+        jokes.forEach(joke => {
+            const card = document.createElement('div');
+            card.className = 'joke-card';
+            card.innerHTML = `
+                <div class="joke-header">
+                    <div class="joke-title">
+                        <span class="title-icon">${joke.icon}</span>
+                        ${joke.title}
+                    </div>
+                    <div class="joke-category">${joke.category}</div>
+                </div>
+                <div class="joke-content">${joke.content}</div>
+                <div class="joke-dialect">${joke.dialect}</div>
+                <div class="joke-explanation">
+                    <div class="explanation-text">${joke.explanation}</div>
+                </div>
+                <div class="joke-actions">
+                    <div class="action-buttons">
+                        <button class="action-btn btn-like ${joke.isLiked ? 'liked' : ''}" onclick="toggleLike(${joke.id})">
+                            <i class="fas fa-heart"></i> 稀罕
+                        </button>
+                        <button class="action-btn btn-share" onclick="shareJoke(${joke.id})">
+                            <i class="fas fa-share-alt"></i> 嘚瑟
+                        </button>
+                        <button class="action-btn btn-audio" onclick="playAudio(${joke.id})">
+                            <i class="fas fa-volume-up"></i> 听听
+                        </button>
+                    </div>
+                    <div class="joke-stats">
+                        <span>${joke.likes}人稀罕</span>
+                        <span>${joke.shares}回嘚瑟</span>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // 切换喜欢状态
+    function toggleLike(jokeId) {
+        const joke = jokesData.find(j => j.id === jokeId);
+        if (joke) {
+            joke.isLiked = !joke.isLiked;
+            joke.likes += joke.isLiked ? 1 : -1;
+            generateJokeCards(jokesData);
+        }
+    }
+
+    // 分享段子
+    function shareJoke(jokeId) {
+        const joke = jokesData.find(j => j.id === jokeId);
+        if (joke) {
+            joke.shares += 1;
+            alert(`分享了段子: "${joke.title}"`);
+            generateJokeCards(jokesData);
+        }
+    }
+
+    // 播放音频
+    function playAudio(jokeId) {
+        const joke = jokesData.find(j => j.id === jokeId);
+        if (joke) {
+            alert(`播放 "${joke.title}" 的东北话朗读`);
+            // 实际应用中这里会调用语音合成API
+        }
+    }
+
+    // 筛选段子
+    document.querySelectorAll('.filter-item').forEach(item => {
+        item.addEventListener('click', function() {
+            document.querySelectorAll('.filter-item').forEach(i => {
+                i.classList.remove('active');
+            });
+            this.classList.add('active');
+
+            const category = this.textContent;
+            filterJokes(category);
+        });
+    });
+
+    // 过滤段子
+    function filterJokes(category) {
+        if (category === '全部') {
+            generateJokeCards(jokesData);
+            return;
+        }
+
+        const filteredJokes = jokesData.filter(joke => joke.category === category);
+        generateJokeCards(filteredJokes);
+    }
+
+    // 搜索功能
+    const searchInput = document.querySelector('.search-input');
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+
+        if (searchTerm === '') {
+            generateJokeCards(jokesData);
+            return;
+        }
+
+        const filteredJokes = jokesData.filter(joke =>
+            joke.title.toLowerCase().includes(searchTerm) ||
+            joke.content.toLowerCase().includes(searchTerm) ||
+            joke.dialect.toLowerCase().includes(searchTerm) ||
+            joke.explanation.toLowerCase().includes(searchTerm)
+        );
+
+        generateJokeCards(filteredJokes);
+    });
+
+    // 导航卡片点击事件
+    document.querySelectorAll('.nav-card').forEach(card => {
+        card.addEventListener('click', function() {
+            const type = this.querySelector('span').textContent;
+
+            let sortedJokes = [...jokesData];
+
+            switch(type) {
+                case '热门':
+                    sortedJokes.sort((a, b) => b.likes - a.likes);
+                    break;
+                case '最新':
+                    sortedJokes.sort((a, b) => b.id - a.id);
+                    break;
+                case '精选':
+                    sortedJokes = jokesData.filter(joke => joke.likes > 50);
+                    break;
+                case '随机':
+                    sortedJokes = [...jokesData].sort(() => Math.random() - 0.5);
+                    break;
+            }
+
+            generateJokeCards(sortedJokes);
+        });
+    });
+
+    // 初始化页面
+    document.addEventListener('DOMContentLoaded', function() {
+        generateJokeCards(jokesData);
+    });
+</script>
+</body>
+</html>

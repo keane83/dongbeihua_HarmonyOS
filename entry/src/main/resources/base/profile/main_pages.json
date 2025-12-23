@@ -1,0 +1,21 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/IceSnow",
+    "pages/PkArena",
+    "pages/Culture",
+    "pages/Geography",
+    "pages/Dictionary",
+    "pages/JokePage",
+    "pages/DialectWall",
+    "pages/IdiomPage",
+    "pages/DialoguePage",
+    "pages/HistoryPage",
+    "pages/Foods",
+    "pages/FoodDetail",
+    "pages/TouristPage",
+    "pages/TwoArtPage",
+    "pages/StudyPage",
+    "pages/MyProfile"
+  ]
+}

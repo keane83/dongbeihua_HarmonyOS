@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吉林特色美食 - 长白山下的美味</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-brown: #8B4513;
+            --light-beige: #F5F5DC;
+            --accent-orange: #D2691E;
+            --dark-brown: #654321;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --border-color: #D2B48C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-beige);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 70px;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+        }
+        
+        /* 状态栏 */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            background-color: var(--primary-brown);
+            color: white;
+            font-size: 14px;
+        }
+        
+        /* 标题区域 */
+        .header {
+            background: linear-gradient(135deg, var(--primary-brown) 0%, var(--dark-brown) 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* 搜索区域 */
+        .search-section {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+        
+        .search-container {
+            display: flex;
+            position: relative;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 45px 12px 15px;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            font-size: 16px;
+            background: var(--light-beige);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        /* 分类筛选 */
+        .category-filter {
+            display: flex;
+            overflow-x: auto;
+            padding: 15px 0;
+            gap: 10px;
+            margin: 0 15px;
+            scrollbar-width: none;
+        }
+        
+        .category-filter::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .filter-item {
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: var(--light-beige);
+            font-size: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        
+        .filter-item.active {
+            background: var(--primary-brown);
+            color: white;
+        }
+        
+        /* 美食列表 */
+        .foods-list {
+            margin: 20px 15px;
+        }
+        
+        .food-item {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .food-item:active {
+            transform: scale(0.98);
+            background: rgba(139, 69, 19, 0.05);
+        }
+        
+        .food-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-orange) 0%, var(--primary-brown) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .food-content {
+            flex: 1;
+        }
+        
+        .food-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--dark-brown);
+            margin-bottom: 5px;
+        }
+        
+        .food-pinyin {
+            font-size: 12px;
+            color: var(--accent-orange);
+            margin-bottom: 5px;
+        }
+        
+        .food-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+        
+        .food-region {
+            font-size: 12px;
+            color: var(--primary-brown);
+            display: inline-block;
+            padding: 3px 8px;
+            background: rgba(139, 69, 19, 0.1);
+            border-radius: 10px;
+        }
+        
+        .food-arrow {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-left: 10px;
+        }
+
+        .food-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        
+        /* 详情模态框 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 20px;
+            color: var(--text-light);
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close:active {
+            background: rgba(0, 0, 0, 0.1);
+            color: var(--text-dark);
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+            padding-right: 25px;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-brown);
+            margin-bottom: 5px;
+        }
+        
+        .modal-subtitle {
+            font-size: 14px;
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+        }
+        
+        .modal-image {
+            height: 200px;
+            witch ：200px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+            margin-bottom: 20px;
+
+        }
+        
+        .modal-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .modal-features {
+            background: rgba(139, 69, 19, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 3px solid var(--accent-orange);
+        }
+        
+        .feature-title {
+            font-weight: bold;
+            color: var(--primary-brown);
+            margin-bottom: 8px;
+        }
+        
+        .feature-list {
+            font-size: 14px;
+            color: var(--text-light);
+            padding-left: 20px;
+        }
+        
+        .feature-list li {
+            margin-bottom: 5px;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .modal-btn {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-like {
+            background: var(--primary-brown);
+            color: white;
+        }
+        
+        .btn-share {
+            background: var(--accent-orange);
+            color: white;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 350px) {
+            .foods-list {
+                margin: 15px 10px;
+            }
+            
+            .food-item {
+                padding: 12px;
+            }
+            
+            .food-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+                margin-right: 10px;
+            }
+            
+            .food-name {
+                font-size: 16px;
+            }
+            
+            .food-desc {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 状态栏 -->
+    <div class="container">
+        <!-- 标题区域 -->
+        <div class="header">
+            <h1>吉林特色美食</h1>
+            <p>长白山下的美味佳肴</p>
+        </div>
+        
+        <!-- 美食列表 -->
+        <div class="foods-list">
+            <!-- 清蒸白鱼 -->
+            <div class="food-item" onclick="showFoodDetail('清蒸白鱼')">
+                <div class="food-icon">
+                    <img  src="img/qzby.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">清蒸白鱼</div>
+                    <div class="food-pinyin">qīng zhēng bái yú</div>
+                    <div class="food-desc">松花江特产，肉质细嫩，味道鲜美</div>
+                    <span class="food-region">吉林市</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 人参鸡 -->
+            <div class="food-item" onclick="showFoodDetail('人参鸡')">
+                <div class="food-icon">
+                    <img  src="img/rsj.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">人参鸡</div>
+                    <div class="food-pinyin">rén shēn jī</div>
+                    <div class="food-desc">长白山人参炖本地土鸡，滋补养生</div>
+                    <span class="food-region">通化</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 延边冷面 -->
+            <div class="food-item" onclick="showFoodDetail('延边冷面')">
+                <div class="food-icon">
+                    <img  src="img/yjlm.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">延边冷面</div>
+                    <div class="food-pinyin">yán biān lěng miàn</div>
+                    <div class="food-desc">荞麦面配牛肉、鸡蛋和泡菜，酸甜爽口</div>
+                    <span class="food-region">延边</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 白肉血肠 -->
+            <div class="food-item" onclick="showFoodDetail('白肉血肠')">
+                <div class="food-icon">
+                    <img  src="img/brxc.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">白肉血肠</div>
+                    <div class="food-pinyin">bái ròu xuè cháng</div>
+                    <div class="food-desc">猪肉白片和血肠搭配，蘸蒜泥食用</div>
+                    <span class="food-region">全省</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 长春酱肉 -->
+            <div class="food-item" onclick="showFoodDetail('长春酱肉')">
+                <div class="food-icon">
+                    <img  src="img/ccjr.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">长春酱肉</div>
+                    <div class="food-pinyin">cháng chūn jiàng ròu</div>
+                    <div class="food-desc">色泽酱红，肥而不腻，瘦而不柴</div>
+                    <span class="food-region">长春</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 朝鲜族打糕 -->
+            <div class="food-item" onclick="showFoodDetail('朝鲜族打糕')">
+                <div class="food-icon">
+                    <img  src="img/cxzdg.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">朝鲜族打糕</div>
+                    <div class="food-pinyin">cháo xiǎn zú dǎ gāo</div>
+                    <div class="food-desc">糯米蒸熟后捶打而成，口感软糯香甜</div>
+                    <span class="food-region">延边</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 松花湖鱼宴 -->
+            <div class="food-item" onclick="showFoodDetail('松花湖鱼宴')">
+                <div class="food-icon">
+                    <img  src="img/shhyy.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">松花湖鱼宴</div>
+                    <div class="food-pinyin">sōng huā hú yú yàn</div>
+                    <div class="food-desc">松花湖特产鱼类制作的全鱼宴，鲜美无比</div>
+                    <span class="food-region">吉林市</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 长白山野菜 -->
+            <div class="food-item" onclick="showFoodDetail('长白山野菜')">
+                <div class="food-icon">
+                    <img  src="img/cbsyc.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">长白山野菜</div>
+                    <div class="food-pinyin">cháng bái shān yě cài</div>
+                    <div class="food-desc">长白山地区各种野生蔬菜，天然无污染</div>
+                    <span class="food-region">白山</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 四平李连贵熏肉大饼 -->
+            <div class="food-item" onclick="showFoodDetail('四平李连贵熏肉大饼')">
+                <div class="food-icon">
+                    <img  src="img/llgxrdb.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">李连贵熏肉大饼</div>
+                    <div class="food-pinyin">lǐ lián guì xūn ròu dà bǐng</div>
+                    <div class="food-desc">熏肉配大饼，四平特色名吃，香而不腻</div>
+                    <span class="food-region">四平</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 通化葡萄酒 -->
+            <div class="food-item" onclick="showFoodDetail('通化葡萄酒')">
+                <div class="food-icon">
+                    <img  src="img/thptj.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">通化葡萄酒</div>
+                    <div class="food-pinyin">tōng huà pú táo jiǔ</div>
+                    <div class="food-desc">山葡萄酿造，色泽晶红，酸甜适口</div>
+                    <span class="food-region">通化</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 详情模态框 -->
+    <div class="modal-overlay" id="foodModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <img  src="img/close.png" class="food-img">
+            </button>
+            
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">清蒸白鱼</h2>
+                <div class="modal-subtitle" id="modalSubtitle">吉林市代表菜</div>
+            </div>
+            
+            <div class="modal-image" id="modalImage">
+                <img  src="img/gbr.png" class="food-img">
+            </div>
+            
+            <div class="modal-desc" id="modalDesc">
+                清蒸白鱼是吉林市的传统名菜，选用松花湖特产白鱼为主料。白鱼学名翘嘴红鲌，肉质细嫩，味道鲜美。清蒸做法最大程度保留了鱼的原汁原味，配以姜丝、葱段等调料，蒸制后鱼肉鲜嫩，汤汁清澈，味道鲜美无比，是吉林菜的代表作之一。
+            </div>
+            
+            <div class="modal-features">
+                <div class="feature-title">特色亮点</div>
+                <ul class="feature-list" id="featureList">
+                    <li>选用松花湖特产白鱼，肉质细嫩</li>
+                    <li>清蒸做法保留原汁原味</li>
+                    <li>鱼肉鲜嫩，汤汁清澈鲜美</li>
+                    <li>体现吉林菜的清淡鲜美特点</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 美食数据
+        const foodsData = {
+            '清蒸白鱼': {
+                title: '清蒸白鱼',
+                subtitle: '吉林市代表菜',
+                icon: 'img/qzby.png',
+                desc: '清蒸白鱼是吉林市的传统名菜，选用松花湖特产白鱼为主料。白鱼学名翘嘴红鲌，肉质细嫩，味道鲜美。清蒸做法最大程度保留了鱼的原汁原味，配以姜丝、葱段等调料，蒸制后鱼肉鲜嫩，汤汁清澈，味道鲜美无比，是吉林菜的代表作之一。',
+                features: [
+                    '选用松花湖特产白鱼，肉质细嫩',
+                    '清蒸做法保留原汁原味',
+                    '鱼肉鲜嫩，汤汁清澈鲜美',
+                    '体现吉林菜的清淡鲜美特点'
+                ]
+            },
+            '人参鸡': {
+                title: '人参鸡',
+                subtitle: '滋补养生佳品',
+                icon: 'img/rsj.png',
+                desc: '人参鸡是吉林通化的特色菜肴，选用长白山人参和本地土鸡炖制而成。长白山人参被誉为"东北三宝"之一，具有滋补强身的功效。与土鸡同炖，鸡肉鲜嫩，汤汁浓郁，参味醇厚，是一道营养丰富的滋补佳品。',
+                features: [
+                    '选用长白山人参，滋补功效显著',
+                    '本地土鸡，肉质鲜嫩',
+                    '汤汁浓郁，参味醇厚',
+                    '营养丰富，滋补强身'
+                ]
+            },
+            '延边冷面': {
+                title: '延边冷面',
+                subtitle: '朝鲜族传统美食',
+                icon: 'img/yjlm.png',
+                desc: '延边冷面是吉林延边朝鲜族自治州的特色面食，以荞麦面为主料，配以牛肉、鸡蛋、泡菜等配料，汤底酸甜爽口。冷面筋道爽滑，汤汁清凉解暑，是夏季消暑佳品，也是朝鲜族传统节日必备食品。',
+                features: [
+                    '荞麦面筋道爽滑，配菜丰富',
+                    '汤底酸甜爽口，清凉解暑',
+                    '朝鲜族传统美食，节日必备',
+                    '夏季消暑佳品，开胃健脾'
+                ]
+            },
+            '白肉血肠': {
+                title: '白肉血肠',
+                subtitle: '东北传统菜肴',
+                icon: 'img/brxc.png',
+                desc: '白肉血肠是吉林地区的传统菜肴，选用优质猪肉和新鲜猪血制作而成。白肉肥而不腻，血肠嫩滑爽口，搭配酸菜一起炖煮，味道鲜美，营养丰富，是东北人冬季喜爱的家常菜。',
+                features: [
+                    '白肉肥而不腻，血肠嫩滑爽口',
+                    '搭配酸菜炖煮，味道鲜美',
+                    '营养丰富，冬季滋补佳品',
+                    '东北传统家常菜，做法多样'
+                ]
+            },
+            '长春酱肉': {
+                title: '长春酱肉',
+                subtitle: '长春特色名吃',
+                icon: 'img/ccjr.png',
+                desc: '长春酱肉是长春市的特色名吃，选用优质猪肉，经过腌制、酱制等多道工序制作而成。成品色泽酱红，肉质酥烂，肥而不腻，瘦而不柴，酱香浓郁，是长春人喜爱的传统美食。',
+                features: [
+                    '色泽酱红，肉质酥烂',
+                    '肥而不腻，瘦而不柴',
+                    '酱香浓郁，口味独特',
+                    '长春传统名吃，历史悠久'
+                ]
+            },
+            '朝鲜族打糕': {
+                title: '朝鲜族打糕',
+                subtitle: '传统民族食品',
+                icon: 'img/cxzdg.png',
+                desc: '朝鲜族打糕是吉林延边地区的传统民族食品，以糯米为主要原料，经过蒸煮、捶打等多道工序制作而成。打糕口感软糯香甜，富有弹性，是朝鲜族节日和庆典必备食品。',
+                features: [
+                    '糯米制作，口感软糯香甜',
+                    '富有弹性，咀嚼感佳',
+                    '朝鲜族传统节日食品',
+                    '制作工艺独特，营养丰富'
+                ]
+            },
+            '松花湖鱼宴': {
+                title: '松花湖鱼宴',
+                subtitle: '全鱼盛宴',
+                icon: 'img/shhyy.png',
+                desc: '松花湖鱼宴是吉林市的特色餐饮，以松花湖特产的各种鱼类为主料，采用多种烹饪方法制作的全鱼宴。包括清蒸、红烧、煎炸、炖汤等多种做法，味道鲜美，品种丰富，是品尝吉林水产的绝佳选择。',
+                features: [
+                    '松花湖特产鱼类，品质优良',
+                    '多种烹饪方法，口味丰富',
+                    '全鱼宴形式，品种多样',
+                    '体现吉林水产资源优势'
+                ]
+            },
+            '长白山野菜': {
+                title: '长白山野菜',
+                subtitle: '天然绿色食品',
+                icon: 'img/cbsyc.png',
+                desc: '长白山野菜是吉林白山地区的特色食材，采集自长白山原始森林的各种野生蔬菜。这些野菜天然无污染，营养丰富，具有独特的山野风味，是健康饮食的理想选择。',
+                features: [
+                    '长白山原始森林采集，天然无污染',
+                    '营养丰富，具有保健功效',
+                    '独特的山野风味，口感鲜美',
+                    '绿色健康食品，备受青睐'
+                ]
+            },
+            '四平李连贵熏肉大饼': {
+                title: '李连贵熏肉大饼',
+                subtitle: '四平名吃',
+                icon: 'img/llgxrdb.png',
+                desc: '李连贵熏肉大饼是四平市的传统名吃，创始于清代末年。熏肉选用优质猪肉，经过特殊工艺熏制而成，色泽红亮，香味浓郁。大饼外酥里嫩，层次分明，与熏肉搭配食用，风味独特。',
+                features: [
+                    '熏肉色泽红亮，香味浓郁',
+                    '大饼外酥里嫩，层次分明',
+                    '百年老字号，工艺独特',
+                    '四平传统名吃，远近闻名'
+                ]
+            },
+            '通化葡萄酒': {
+                title: '通化葡萄酒',
+                subtitle: '吉林特产美酒',
+                icon: 'img/thptj.png',
+                desc: '通化葡萄酒是吉林通化的特产，以长白山地区优质山葡萄为原料酿造而成。酒色晶红透亮，果香浓郁，酸甜适口，具有独特的地方风味，是吉林著名的特产酒类。',
+                features: [
+                    '长白山优质山葡萄酿造',
+                    '酒色晶红透亮，果香浓郁',
+                    '酸甜适口，风味独特',
+                    '吉林著名特产，享誉全国'
+                ]
+            }
+        };
+
+        // 显示美食详情
+        function showFoodDetail(foodName) {
+            const foodData = foodsData[foodName];
+            if (!foodData) return;
+            
+            document.getElementById('modalTitle').textContent = foodData.title;
+            document.getElementById('modalSubtitle').textContent = foodData.subtitle;
+            document.getElementById('modalImage').innerHTML = `<img src="${foodData.icon}" class="modal-image"></img>`;
+            document.getElementById('modalDesc').textContent = foodData.desc;
+            
+            const featureList = document.getElementById('featureList');
+            featureList.innerHTML = '';
+            foodData.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                featureList.appendChild(li);
+            });
+            
+            document.getElementById('foodModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('foodModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // 点击模态框外部关闭
+        document.getElementById('foodModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // 分类筛选
+        document.querySelectorAll('.filter-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.filter-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                const category = this.textContent;
+                filterFoods(category);
+            });
+        });
+        
+        // 过滤美食
+        function filterFoods(category) {
+            const foodItems = document.querySelectorAll('.food-item');
+            
+            if (category === '全部') {
+                foodItems.forEach(item => {
+                    item.style.display = 'flex';
+                });
+                return;
+            }
+            
+            foodItems.forEach(item => {
+                const region = item.querySelector('.food-region').textContent;
+                if (region.includes(category)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // 搜索功能
+        const searchInput = document.querySelector('.search-input');
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const foodItems = document.querySelectorAll('.food-item');
+            
+            if (searchTerm === '') {
+                foodItems.forEach(item => {
+                    item.style.display = 'flex';
+                });
+                return;
+            }
+            
+            foodItems.forEach(item => {
+                const name = item.querySelector('.food-name').textContent.toLowerCase();
+                const desc = item.querySelector('.food-desc').textContent.toLowerCase();
+                
+                if (name.includes(searchTerm) || desc.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+        
+        // 页面加载后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加触摸反馈效果
+            document.querySelectorAll('.food-item, .filter-item').forEach(item => {
+                item.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                    this.style.opacity = '0.8';
+                });
+                
+                item.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                    this.style.opacity = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

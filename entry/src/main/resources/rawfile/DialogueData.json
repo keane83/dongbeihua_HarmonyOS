@@ -1,0 +1,205 @@
+{
+  "dialogues": [
+    {
+      "id": 1,
+      "title": "打招呼场景",
+      "speaker": "小王",
+      "dialect": "哎妈呀,老李!嘎哈呢?",
+      "translation": "哎呀,老李!在干什么呢?",
+      "keyWords": [
+        {
+          "word": "嘎哈呢",
+          "definition": "干什么呢?用于询问对方正在做什么"
+        },
+        {
+          "word": "哎妈呀",
+          "definition": "表示惊讶或感叹的语气词"
+        }
+      ],
+      "question": {
+        "question": "请选择东北话'嘎哈呢'的正确意思:",
+        "options": ["吃什么", "干什么", "去哪里"],
+        "correct": 1,
+        "explanation": "'嘎哈呢'是东北话中'干什么呢'的意思，用于询问对方正在做什么。"
+      }
+    },
+    {
+      "id": 2,
+      "title": "吃饭场景",
+      "speaker": "小李",
+      "dialect": "老铁,咱俩整点啥吃啊?这嘎达有啥好吃的?",
+      "translation": "朋友,我们吃点什么呢?这里有什么好吃的?",
+      "keyWords": [
+        {
+          "word": "老铁",
+          "definition": "朋友、兄弟的意思，表示关系很好"
+        },
+        {
+          "word": "整点啥",
+          "definition": "吃点什么的东北话表达"
+        },
+        {
+          "word": "这嘎达",
+          "definition": "这个地方、这里的意思"
+        }
+      ],
+      "question": {
+        "question": "请选择东北话'老铁'的正确意思:",
+        "options": ["老师", "朋友", "老板"],
+        "correct": 1,
+        "explanation": "'老铁'是东北话中对好朋友、好兄弟的称呼，表示关系很铁。"
+      }
+    },
+    {
+      "id": 3,
+      "title": "购物场景",
+      "speaker": "小张",
+      "dialect": "这玩意儿咋这么贵呢?能不能便宜点儿?",
+      "translation": "这个东西怎么这么贵呢?能不能便宜一点?",
+      "keyWords": [
+        {
+          "word": "这玩意儿",
+          "definition": "这个东西、这件物品的意思"
+        },
+        {
+          "word": "咋这么",
+          "definition": "怎么这么的意思，表示疑问或感叹"
+        },
+        {
+          "word": "便宜点儿",
+          "definition": "便宜一点的意思"
+        }
+      ],
+      "question": {
+        "question": "请选择东北话'这玩意儿'的正确意思:",
+        "options": ["这个玩具", "这个东西", "这个游戏"],
+        "correct": 1,
+        "explanation": "'这玩意儿'是东北话中'这个东西'的意思，通常指代某个物品。"
+      }
+    },
+    {
+      "id": 4,
+      "title": "天气场景",
+      "speaker": "老王",
+      "dialect": "今儿个这天儿真冷啊,得穿厚点儿!",
+      "translation": "今天这天气真冷啊,得穿厚一点!",
+      "keyWords": [
+        {
+          "word": "今儿个",
+          "definition": "今天的意思"
+        },
+        {
+          "word": "这天儿",
+          "definition": "这天气的意思"
+        },
+        {
+          "word": "得穿厚点儿",
+          "definition": "得穿厚一点的意思"
+        }
+      ],
+      "question": {
+        "question": "请选择东北话'今儿个'的正确意思:",
+        "options": ["昨天", "今天", "明天"],
+        "correct": 1,
+        "explanation": "'今儿个'是东北话中'今天'的意思，'个'是语气词。"
+      }
+    },
+    {
+      "id": 5,
+      "title": "工作场景",
+      "speaker": "小刘",
+      "dialect": "这活儿真不好干,累得够呛!",
+      "translation": "这个工作真不好做,累得不行!",
+      "keyWords": [
+        {
+          "word": "这活儿",
+          "definition": "这个工作、这件事的意思"
+        },
+        {
+          "word": "不好干",
+          "definition": "不好做、不容易做的意思"
+        },
+        {
+          "word": "累得够呛",
+          "definition": "累得不行、累得要命的意思"
+        }
+      ],
+      "question": {
+        "question": "请选择东北话'累得够呛'的正确意思:",
+        "options": ["累得不行", "累得不够", "累得正好"],
+        "correct": 0,
+        "explanation": "'累得够呛'是东北话中'累得不行'、'累得要命'的意思。"
+      }
+    },
+    {
+      "id": 6,
+      "title": "家庭场景",
+      "speaker": "妈妈",
+      "dialect": "孩子,快点儿吃饭,别磨叽了!",
+      "translation": "孩子,快点吃饭,别磨蹭了!",
+      "keyWords": [
+        {
+          "word": "快点儿",
+          "definition": "快一点的意思"
+        },
+        {
+          "word": "磨叽",
+          "definition": "磨蹭、拖拉的意思"
+        }
+      ],
+      "question": {
+        "question": "请选择东北话'磨叽'的正确意思:",
+        "options": ["磨蹭", "磨刀", "磨面"],
+        "correct": 0,
+        "explanation": "'磨叽'是东北话中'磨蹭'、'拖拉'的意思，形容动作慢。"
+      }
+    },
+    {
+      "id": 7,
+      "title": "交通场景",
+      "speaker": "司机",
+      "dialect": "这路咋这么堵呢?得绕道走!",
+      "translation": "这路怎么这么堵呢?得绕道走!",
+      "keyWords": [
+        {
+          "word": "咋这么堵",
+          "definition": "怎么这么堵的意思"
+        },
+        {
+          "word": "绕道走",
+          "definition": "绕路走的意思"
+        }
+      ],
+      "question": {
+        "question": "请选择东北话'绕道走'的正确意思:",
+        "options": ["直走", "绕路走", "回头走"],
+        "correct": 1,
+        "explanation": "'绕道走'是东北话中'绕路走'的意思，避开拥堵路段。"
+      }
+    },
+    {
+      "id": 8,
+      "title": "娱乐场景",
+      "speaker": "小陈",
+      "dialect": "咱俩去看电影吧,听说挺好看的!",
+      "translation": "我们去看电影吧,听说挺好看的!",
+      "keyWords": [
+        {
+          "word": "咱俩",
+          "definition": "我们俩、咱们的意思"
+        },
+        {
+          "word": "挺好看",
+          "definition": "很好看的意思"
+        }
+      ],
+      "question": {
+        "question": "请选择东北话'咱俩'的正确意思:",
+        "options": ["你们俩", "我们俩", "他们俩"],
+        "correct": 1,
+        "explanation": "'咱俩'是东北话中'我们俩'、'咱们'的意思，表示包括说话人在内。"
+      }
+    }
+  ],
+  "total_count": 8
+}

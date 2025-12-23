@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黑龙江特色美食 - 列表样式</title>
+    <script src="https://cdn.tailwindcss.com/3.3.3"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Indie+Flower&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-brown: #8B4513;
+            --light-beige: #F5F5DC;
+            --accent-orange: #D2691E;
+            --dark-brown: #654321;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --border-color: #D2B48C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-beige);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 70px;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+        }
+        
+        /* 状态栏 */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            background-color: var(--primary-brown);
+            color: white;
+            font-size: 14px;
+        }
+        
+        /* 标题区域 */
+        .header {
+            background: linear-gradient(135deg, var(--primary-brown) 0%, var(--dark-brown) 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* 搜索区域 */
+        .search-section {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+        
+        .search-container {
+            display: flex;
+            position: relative;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 45px 12px 15px;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            font-size: 16px;
+            background: var(--light-beige);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        /* 分类筛选 */
+        .category-filter {
+            display: flex;
+            overflow-x: auto;
+            padding: 15px 0;
+            gap: 10px;
+            margin: 0 15px;
+            scrollbar-width: none;
+        }
+        
+        .category-filter::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .filter-item {
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: var(--light-beige);
+            font-size: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        
+        .filter-item.active {
+            background: var(--primary-brown);
+            color: white;
+        }
+        
+        /* 美食列表 */
+        .foods-list {
+            margin: 20px 15px;
+        }
+        
+        .food-item {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .food-item:active {
+            transform: scale(0.98);
+            background: rgba(139, 69, 19, 0.05);
+        }
+        
+        .food-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-orange) 0%, var(--primary-brown) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .food-content {
+            flex: 1;
+        }
+        
+        .food-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--dark-brown);
+            margin-bottom: 5px;
+        }
+        
+        .food-pinyin {
+            font-size: 12px;
+            color: var(--accent-orange);
+            margin-bottom: 5px;
+        }
+        
+        .food-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+        
+        .food-region {
+            font-size: 12px;
+            color: var(--primary-brown);
+            display: inline-block;
+            padding: 3px 8px;
+            background: rgba(139, 69, 19, 0.1);
+            border-radius: 10px;
+        }
+        
+        .food-arrow {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-left: 10px;
+        }
+
+        .food-img {
+        width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        
+        /* 详情模态框 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 20px;
+            color: var(--text-light);
+            cursor: pointer;
+            border: none;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-close:active {
+            background: rgba(0, 0, 0, 0.1);
+            color: var(--text-dark);
+        }
+
+        .modal-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+            padding-right: 25px;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-brown);
+            margin-bottom: 5px;
+        }
+        
+        .modal-subtitle {
+            font-size: 14px;
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+        }
+        
+        .modal-image {
+            height: 200px;
+            witch : 200px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .modal-features {
+            background: rgba(139, 69, 19, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 3px solid var(--accent-orange);
+        }
+        
+        .feature-title {
+            font-weight: bold;
+            color: var(--primary-brown);
+            margin-bottom: 8px;
+        }
+        
+        .feature-list {
+            font-size: 14px;
+            color: var(--text-light);
+            padding-left: 20px;
+        }
+        
+        .feature-list li {
+            margin-bottom: 5px;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .modal-btn {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-like {
+            background: var(--primary-brown);
+            color: white;
+        }
+        
+        .btn-share {
+            background: var(--accent-orange);
+            color: white;
+        }
+        
+
+    </style>
+</head>
+<body>
+
+    
+    <div class="container">
+        <!-- 标题区域 -->
+        <div class="header">
+            <h1>黑龙江特色美食</h1>
+            <p>黑土地上的独特风味</p>
+        </div>
+        
+        <!-- 美食列表 -->
+        <div class="foods-list">
+            <!-- 锅包肉 -->
+            <div class="food-item" onclick="showFoodDetail('锅包肉')">
+                <div class="food-icon">
+                    <img  src="img/gbr.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">锅包肉</div>
+                    <div class="food-pinyin">guō bāo ròu</div>
+                    <div class="food-desc">外酥里嫩，酸甜可口，黑龙江代表菜</div>
+                    <span class="food-region">哈尔滨</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 哈尔滨红肠 -->
+            <div class="food-item" onclick="showFoodDetail('哈尔滨红肠')">
+                <div class="food-icon">
+                    <img  src="img/hebhc.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">哈尔滨红肠</div>
+                    <div class="food-pinyin">hā ěr bīn hóng cháng</div>
+                    <div class="food-desc">烟熏风味，蒜香浓郁，俄式风味肠</div>
+                    <span class="food-region">哈尔滨</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 得莫利炖鱼 -->
+            <div class="food-item" onclick="showFoodDetail('得莫利炖鱼')">
+                <div class="food-icon">
+                    <img  src="img/dmldy.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">得莫利炖鱼</div>
+                    <div class="food-pinyin">dé mò lì dùn yú</div>
+                    <div class="food-desc">活鱼炖豆腐粉条，汤汁浓郁</div>
+                    <span class="food-region">哈尔滨</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 齐齐哈尔烤肉 -->
+            <div class="food-item" onclick="showFoodDetail('齐齐哈尔烤肉')">
+                <div class="food-icon">
+                    <img  src="img/qqhekr.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">齐齐哈尔烤肉</div>
+                    <div class="food-pinyin">qí qí hā ěr kǎo ròu</div>
+                    <div class="food-desc">特色拌肉，炭火烤制，香气四溢</div>
+                    <span class="food-region">齐齐哈尔</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 小鸡炖蘑菇 -->
+            <div class="food-item" onclick="showFoodDetail('小鸡炖蘑菇')">
+                <div class="food-icon">
+                    <img  src="img/xjdmg.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">小鸡炖蘑菇</div>
+                    <div class="food-pinyin">xiǎo jī dùn mó gu</div>
+                    <div class="food-desc">东北小笨鸡配野生榛蘑，鲜香浓郁</div>
+                    <span class="food-region">全省</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 东北大拉皮 -->
+            <div class="food-item" onclick="showFoodDetail('东北大拉皮')">
+                <div class="food-icon">
+                    <img  src="img/dbdlp.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">东北大拉皮</div>
+                    <div class="food-pinyin">dōng běi dà lā pí</div>
+                    <div class="food-desc">爽滑劲道，配菜丰富，酸辣开胃</div>
+                    <span class="food-region">全省</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 杀猪菜 -->
+            <div class="food-item" onclick="showFoodDetail('杀猪菜')">
+                <div class="food-icon">
+                    <img  src="img/szc.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">杀猪菜</div>
+                    <div class="food-pinyin">shā zhū cài</div>
+                    <div class="food-desc">酸菜白肉血肠，东北年味代表</div>
+                    <span class="food-region">全省</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- 马迭尔冰棍 -->
+            <div class="food-item" onclick="showFoodDetail('马迭尔冰棍')">
+                <div class="food-icon">
+                    <img  src="img/mde.png" class="food-img">
+                </div>
+                <div class="food-content">
+                    <div class="food-name">马迭尔冰棍</div>
+                    <div class="food-pinyin">mǎ dié ěr bīng gùn</div>
+                    <div class="food-desc">百年老字号，甜而不腻，奶香浓郁</div>
+                    <span class="food-region">哈尔滨</span>
+                </div>
+                <div class="food-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 详情模态框 -->
+    <div class="modal-overlay" id="foodModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <img  src="img/close.png" class="food-img">
+            </button>
+            
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">锅包肉</h2>
+                <div class="modal-subtitle" id="modalSubtitle">哈尔滨代表菜</div>
+            </div>
+            
+            <div class="modal-image" id="modalImage">
+                <img  src="img/gbr.png" class="food-img">
+            </div>
+            
+            <div class="modal-desc" id="modalDesc">
+                锅包肉是黑龙江哈尔滨的特色名菜，起源于清代光绪年间。由哈尔滨道台府厨师郑兴文创制，最初是为了适应外宾口味，将咸鲜的"焦烧肉条"改成酸甜口味。成品色泽金黄，外酥里嫩，酸甜可口，是东北菜系的代表作品之一。
+            </div>
+            
+            <div class="modal-features">
+                <div class="feature-title">特色亮点</div>
+                <ul class="feature-list">
+                    <li>外酥里嫩，口感层次丰富</li>
+                    <li>酸甜口味，开胃下饭</li>
+                    <li>选用优质猪里脊，肉质鲜嫩</li>
+                    <li>烹制工艺讲究，火候精准</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // 美食数据
+        const foodsData = {
+            '锅包肉': {
+                title: '锅包肉',
+                subtitle: '哈尔滨代表菜',
+                icon: 'img/gbr.png',
+                desc: '锅包肉是黑龙江哈尔滨的特色名菜，起源于清代光绪年间。由哈尔滨道台府厨师郑兴文创制，最初是为了适应外宾口味，将咸鲜的"焦烧肉条"改成酸甜口味。成品色泽金黄，外酥里嫩，酸甜可口，是东北菜系的代表作品之一。',
+                features: [
+                    '外酥里嫩，口感层次丰富',
+                    '酸甜口味，开胃下饭',
+                    '选用优质猪里脊，肉质鲜嫩',
+                    '烹制工艺讲究，火候精准'
+                ]
+            },
+            '哈尔滨红肠': {
+                title: '哈尔滨红肠',
+                subtitle: '俄式风味肠',
+                icon: 'img/hebhc.png',
+                desc: '哈尔滨红肠源自俄罗斯，已有百年历史。采用优质猪肉、牛肉加入大蒜等调料腌制，经过熏制而成。肠体呈枣红色，皱纹均匀，有烟熏芳香，食之耐嚼，具有浓郁的俄式风味。',
+                features: [
+                    '烟熏风味独特，蒜香浓郁',
+                    '肉质紧实，口感丰富',
+                    '可直接食用或烹饪',
+                    '百年传统工艺制作'
+                ]
+            },
+            '得莫利炖鱼': {
+                title: '得莫利炖鱼',
+                subtitle: '哈尔滨特色炖菜',
+                icon: 'img/dmldy.png',
+                desc: '得莫利炖鱼是黑龙江省得莫利村的特色菜，选用活鲤鱼或鲫鱼，配以卤水豆腐、粉条、白菜等炖制而成。鱼肉鲜嫩，豆腐入味，粉条爽滑，汤汁浓郁，是黑龙江农家菜的杰出代表。',
+                features: [
+                    '活鱼现炖，肉质鲜嫩',
+                    '配菜丰富，营养均衡',
+                    '汤汁浓郁，下饭佳品',
+                    '体现东北炖菜精髓'
+                ]
+            },
+            '齐齐哈尔烤肉': {
+                title: '齐齐哈尔烤肉',
+                subtitle: '烤肉之都的代表',
+                icon: 'img/qqhekr.png',
+                desc: '齐齐哈尔烤肉是黑龙江省齐齐哈尔市的特色美食，以其独特的拌肉方法和炭火烤制技艺闻名。肉质鲜嫩多汁，调料入味，烤制时香气四溢，配上特色蘸料，风味独特。',
+                features: [
+                    '特色拌肉方法，调料入味',
+                    '炭火烤制，香气独特',
+                    '肉质鲜嫩多汁',
+                    '配特色蘸料，风味更佳'
+                ]
+            },
+            '小鸡炖蘑菇': {
+                title: '小鸡炖蘑菇',
+                subtitle: '东北传统名菜',
+                icon: 'img/xjdmg.png',
+                desc: '小鸡炖蘑菇是东北地区传统名菜，选用东北小笨鸡和野生榛蘑炖制而成。鸡肉鲜嫩，蘑菇香气浓郁，汤汁鲜美，营养丰富，是东北人待客的招牌菜。',
+                features: [
+                    '选用东北小笨鸡，肉质鲜嫩',
+                    '野生榛蘑，香气浓郁',
+                    '汤汁鲜美，营养丰富',
+                    '东北待客招牌菜'
+                ]
+            },
+            '东北大拉皮': {
+                title: '东北大拉皮',
+                subtitle: '爽口凉菜',
+                icon: 'img/dbdlp.png',
+                desc: '东北大拉皮是东北地区特色凉菜，以土豆淀粉或绿豆淀粉制成，口感爽滑劲道。配以黄瓜丝、胡萝卜丝、肉丝等，淋上特制酱料，酸辣开胃，是夏季消暑佳品。',
+                features: [
+                    '口感爽滑劲道',
+                    '配菜丰富，色彩鲜艳',
+                    '酸辣开胃，夏季佳品',
+                    '制作工艺独特'
+                ]
+            },
+            '杀猪菜': {
+                title: '杀猪菜',
+                subtitle: '东北年味代表',
+                icon: 'img/szc.png',
+                desc: '杀猪菜是东北农村过年杀猪时制作的特色菜肴，以酸菜、白肉、血肠等为主要食材。酸菜解腻，白肉肥而不腻，血肠嫩滑，体现了东北人豪爽的饮食风格。',
+                features: [
+                    '酸菜解腻，白肉肥而不腻',
+                    '血肠嫩滑，口感丰富',
+                    '体现东北豪爽饮食风格',
+                    '东北年味代表菜肴'
+                ]
+            },
+            '马迭尔冰棍': {
+                title: '马迭尔冰棍',
+                subtitle: '百年老字号',
+                icon: 'img/mde.png',
+                desc: '马迭尔冰棍是哈尔滨百年老字号冷饮，起源于1906年。采用传统工艺制作，甜而不腻，奶香浓郁，口感细腻，是哈尔滨夏季消暑的必备美食。',
+                features: [
+                    '百年老字号，品质保证',
+                    '甜而不腻，奶香浓郁',
+                    '口感细腻，入口即化',
+                    '哈尔滨夏季消暑必备'
+                ]
+            }
+        };
+        
+        // 显示美食详情
+        function showFoodDetail(foodName) {
+            const food = foodsData[foodName];
+            if (!food) return;
+            
+            document.getElementById('modalTitle').textContent = food.title;
+            document.getElementById('modalSubtitle').textContent = food.subtitle;
+            document.getElementById('modalImage').innerHTML = `<img src="${food.icon}" class="modal-image"></img>`;
+            document.getElementById('modalDesc').textContent = food.desc;
+            
+            const featureList = document.querySelector('.feature-list');
+            featureList.innerHTML = '';
+            food.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                featureList.appendChild(li);
+            });
+            
+            document.getElementById('foodModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // 关闭模态框
+        function closeModal() {
+            document.getElementById('foodModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // 点击模态框外部关闭
+        document.getElementById('foodModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // 分类筛选
+        document.querySelectorAll('.filter-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.filter-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                const category = this.textContent;
+                filterFoods(category);
+            });
+        });
+        
+        // 过滤美食
+        function filterFoods(category) {
+            const foodItems = document.querySelectorAll('.food-item');
+            
+            if (category === '全部') {
+                foodItems.forEach(item => {
+                    item.style.display = 'flex';
+                });
+                return;
+            }
+            
+            foodItems.forEach(item => {
+                const region = item.querySelector('.food-region').textContent;
+                if (region.includes(category)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // 搜索功能
+        const searchInput = document.querySelector('.search-input');
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const foodItems = document.querySelectorAll('.food-item');
+            
+            if (searchTerm === '') {
+                foodItems.forEach(item => {
+                    item.style.display = 'flex';
+                });
+                return;
+            }
+            
+            foodItems.forEach(item => {
+                const name = item.querySelector('.food-name').textContent.toLowerCase();
+                const desc = item.querySelector('.food-desc').textContent.toLowerCase();
+                
+                if (name.includes(searchTerm) || desc.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

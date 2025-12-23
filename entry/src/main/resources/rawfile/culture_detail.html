@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东北饮食文化 - 白山黑水间的美食记忆</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-red: #C12C2C;
+            --accent-gold: #D4AF37;
+            --dark-brown: #8B4513;
+            --light-beige: #F5F5DC;
+            --warm-yellow: #FFD700;
+            --text-dark: #2E2E2E;
+            --text-light: #666666;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f5f0;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-image: linear-gradient(to bottom, rgba(248, 245, 240, 0.9), rgba(248, 245, 240, 0.9)), 
+                              url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f8f5f0"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23e8e0d0" stroke-width="0.5"/></svg>');
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, var(--primary-red) 0%, #A52A2A 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M20,20 Q40,5 60,20 T100,20 M20,50 Q40,35 60,50 T100,50 M20,80 Q40,65 60,80 T100,80" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+        
+        /* 导航栏 */
+        nav {
+            background-color: var(--dark-brown);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .nav-item {
+            padding: 15px 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--primary-red);
+        }
+        
+        .nav-item::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--accent-gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-item:hover::after, .nav-item.active::after {
+            width: 80%;
+        }
+        
+        /* 主要内容区域 */
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-red);
+            display: inline-block;
+            padding: 0 20px;
+            background: linear-gradient(to right, transparent, var(--light-beige), transparent);
+        }
+        
+        .section-title::before, .section-title::after {
+            content: "❄️";
+            font-size: 1.5rem;
+            margin: 0 15px;
+            position: relative;
+            top: 5px;
+        }
+        
+        /* 特色介绍 */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-brown) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .feature-content {
+            padding: 20px;
+        }
+        
+        .feature-content h3 {
+            color: var(--primary-red);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        
+        /* 美食展示 */
+        .food-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .food-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .food-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .food-image {
+            height: 200px;
+            background-color: #e8e0d0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .food-image::after {
+            content: "图片加载中";
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .food-content {
+            padding: 20px;
+        }
+        
+        .food-content h3 {
+            color: var(--dark-brown);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .food-desc {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+        
+        .food-origin {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+        
+        /* 文化背景 */
+        .culture-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+        
+        .culture-content p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, rgba(212, 175, 55, 0.2) 0%, transparent 100%);
+            padding: 15px 20px;
+            border-left: 4px solid var(--accent-gold);
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        /* 时间线 */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary-red);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            justify-content: flex-end;
+            padding-right: 50px;
+        }
+        
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-left: 50px;
+        }
+        
+        .timeline-content {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            width: 45%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: "";
+            position: absolute;
+            left: 100%;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid white;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: "";
+            position: absolute;
+            right: 100%;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border-right: 15px solid white;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--primary-red);
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-bottom: 5px;
+        }
+        
+        /* 页脚 */
+        footer {
+            background: linear-gradient(135deg, var(--dark-brown) 0%, #2c1a0d 100%);
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+            
+            .timeline-content {
+                width: 100%;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::after {
+                left: auto;
+                right: 100%;
+                border-left: none;
+                border-right: 15px solid white;
+            }
+            
+            .timeline-marker {
+                left: 30px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-container {
+                flex-wrap: wrap;
+            }
+            
+            .nav-item {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>东北饮食文化</h1>
+                <p class="subtitle">白山黑水间的美食记忆，豪爽热情中的饮食智慧</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- 导航 -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#features" class="nav-item active">特色概览</a>
+            <a href="#foods" class="nav-item">美食展示</a>
+            <a href="#culture" class="nav-item">文化背景</a>
+            <a href="#history" class="nav-item">历史演变</a>
+        </div>
+    </nav>
+    
+    <!-- 特色概览 -->
+    <section id="features" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>东北饮食文化特色</h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>量大实惠</h3>
+                        <p>东北菜以分量大、实惠著称，体现了东北人豪爽大方的性格特点。菜品通常采用大盘大碗盛装，适合多人共享。</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>炖煮见长</h3>
+                        <p>东北菜擅长炖、煮、熬等烹饪方法，尤其是各种炖菜，如小鸡炖蘑菇、猪肉炖粉条等，在寒冷冬季提供温暖饱腹的美食。</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>冷冻食品</h3>
+                        <p>利用东北严寒气候发展出独特的冷冻食品文化，如冻梨、冻柿子、冻豆腐等，形成了别具风味的饮食特色。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 美食展示 -->
+    <section id="foods" class="section" style="background-color: #faf8f5;">
+        <div class="container">
+            <div class="section-title">
+                <h2>经典东北美食</h2>
+            </div>
+            
+            <div class="food-gallery">
+                <div class="food-card">
+                    <div class="food-image">
+                        <i class="fas fa-drumstick-bite"></i>
+                    </div>
+                    <div class="food-content">
+                        <h3>锅包肉</h3>
+                        <p class="food-desc">东北菜的代表作之一，外酥里嫩，酸甜可口。原为哈尔滨道台府菜，后流传至民间，成为东北招牌菜。</p>
+                        <div class="food-origin">
+                            <span>起源：哈尔滨</span>
+                            <span>口味：酸甜</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="food-card">
+                    <div class="food-image">
+                        <i class="fas fa-egg"></i>
+                    </div>
+                    <div class="food-content">
+                        <h3>白肉血肠</h3>
+                        <p class="food-desc">满族传统菜肴，猪肉香嫩，血肠爽滑，是东北杀猪菜的核心组成部分，尤其在年节时分备受青睐。</p>
+                        <div class="food-origin">
+                            <span>起源：满族</span>
+                            <span>口味：咸鲜</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="food-card">
+                    <div class="food-image">
+                        <i class="fas fa-carrot"></i>
+                    </div>
+                    <div class="food-content">
+                        <h3>地三鲜</h3>
+                        <p class="food-desc">选用土豆、茄子和青椒三种地产蔬菜制作而成，虽为素菜却有着浓郁的口感和丰富的味道层次。</p>
+                        <div class="food-origin">
+                            <span>起源：民间</span>
+                            <span>口味：咸香</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="food-card">
+                    <div class="food-image">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="food-content">
+                        <h3>酸菜炖粉条</h3>
+                        <p class="food-desc">东北冬季家常菜，酸菜开胃解腻，粉条Q弹爽滑，常与猪肉一同炖煮，是抵御严寒的暖心美食。</p>
+                        <div class="food-origin">
+                            <span>起源：民间</span>
+                            <span>口味：酸咸</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 文化背景 -->
+    <section id="culture" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>文化背景与特点</h2>
+            </div>
+            
+            <div class="culture-content">
+                <p>东北饮食文化是在特定的自然环境和历史背景下形成的。东北地区冬季漫长寒冷，夏季短暂凉爽，这种气候条件决定了东北饮食的特点：高热量、耐储存、制作简单。</p>
+                
+                <div class="highlight">
+                    "在东北，自制'大冰箱'拢共分几步？答案是：走出门，就能获得一个天然'大冰箱'。"[1](@ref)
+                </div>
+                
+                <p>东北是一个多民族聚居地，满族、朝鲜族、蒙古族等少数民族与汉族共同生活，各民族饮食文化相互融合。同时，东北地处东北亚中心，受俄罗斯、朝鲜、日本等邻国饮食文化影响，形成了独具特色的饮食风格[8](@ref)。</p>
+                
+                <p>19世纪末至20世纪初，随着中东铁路的修建，大批俄国人进入以哈尔滨为中心的地区。1905年日俄战争后，哈尔滨、大连等城市被迫开埠通商，各国侨民也蜂拥而至。这些外来饮食文化的传入对东北地区传统的饮食模式产生了巨大影响[10](@ref)。</p>
+                
+                <p>东北菜讲究一菜多味、咸甜分明、用料广泛、火候足、滋味浓郁。烹调方法长于熘、爆、扒、炸、烧、蒸、炖，以熘、炸、酱、炖为主要特点[6](@ref)。</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 历史演变 -->
+    <section id="history" class="section" style="background-color: #faf8f5;">
+        <div class="container">
+            <div class="section-title">
+                <h2>东北饮食历史演变</h2>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">清代以前</div>
+                        <p>以满族饮食文化为主，狩猎和采集是主要食物来源，喜食肉类，制作方法简单直接[8](@ref)。</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">19世纪中叶</div>
+                        <p>山东、河北等地人口"闯关东"，带来中原饮食文化，鲁菜烹饪技艺与本地食材结合，形成东北菜基础[9](@ref)。</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">19世纪末</div>
+                        <p>中东铁路修建，俄罗斯及其他欧洲国家饮食文化传入，红肠、大列巴等食品成为东北特色[10](@ref)。</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">20世纪</div>
+                        <p>东北菜系逐渐形成，融合满、汉、俄、朝等多民族饮食元素，锅包肉、猪肉炖粉条等成为代表性菜肴[5,6](@ref)。</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">21世纪</div>
+                        <p>东北菜走向全国，连锁餐饮企业发展，在保持传统的同时不断创新，适应现代人口味需求[4,5](@ref)。</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>致力于推广和传承东北饮食文化，让更多人了解这片黑土地上的美食故事。</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#features">特色概览</a></li>
+                        <li><a href="#foods">美食展示</a></li>
+                        <li><a href="#culture">文化背景</a></li>
+                        <li><a href="#history">历史演变</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> contact@dongbeicuisine.com</li>
+                        <li><i class="fas fa-phone"></i> 400-123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 黑龙江省哈尔滨市道里区中央大街</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏交互效果
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                // 滚动到目标区域
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // 更新活动导航项
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // 监听滚动更新活动导航项
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-item');
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (pageYOffset >= sectionTop) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === '#' + currentSection) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // 美食卡片悬停效果增强
+        document.querySelectorAll('.food-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.03) translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>东北地理风貌 - 白山黑水的壮丽景观</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-red: #be3f28;
+            --accent-gold: #D4AF37;
+            --dark-red: #6a261a;
+            --light-beige: #F5F5DC;
+            --text-dark: #333;
+            --text-light: #fff;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a361a 0%, var(--primary-red) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(to bottom, var(--dark-red), var(--primary-red));
+            color: var(--text-light);
+            padding: 20px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            text-shadow: 1px ;
+            text-align: center;
+        }
+        
+        .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-align: center;
+        }
+        
+        /* 导航栏 */
+        nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            background: rgba(0, 0, 0, 0.2);
+            margin-top: 10px;
+        }
+        
+        .nav-item {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .nav-item.active {
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+        
+        .nav-item.active::after {
+            content: '';
+            position: relative;
+            bottom: 0;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: var(--accent-gold);
+        }
+        
+        /* 内容区域 */
+        .content-section {
+            margin: 20px 0;
+            padding: 15;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            color: var(--text-dark);
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--accent-gold);
+        }
+        
+        .intro-text {
+            line-height: 1.7;
+            padding : 5px 5px 5px 5px;
+            margin-bottom: 15px;
+        }
+        
+        /* 卡片样式 */
+        .feature-card {
+            background: var(--light-beige);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-red);
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            color: var(--primary-red);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* 地理特征 */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .feature-item {
+            background: rgba(139, 0, 0, 0.05);
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid rgba(139, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            margin-bottom: 8px;
+        }
+        
+        .feature-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--primary-red);
+        }
+        
+        /* 地理区域列表 */
+        .region-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .region-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-gold);
+        }
+        
+        .region-icon {
+            width: 40px;
+            height: 40;
+            background: var(--primary-red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .region-info {
+            flex: 1;
+        }
+        
+        .region-title {
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        
+        .region-desc {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        /* 底部导航 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            background: var(--dark-red);
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+            padding: 5px;
+        }
+        
+        .nav-btn.active {
+            color: var(--accent-gold);
+        }
+        
+        .nav-icon {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+        
+        /* 装饰元素 */
+        .mountain-decoration {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse 20s linear infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 0.3; }
+        }
+        
+        .mountain-1 {
+            top: 10%;
+            left: -20px;
+        }
+        
+        .mountain-2 {
+            bottom: 20%;
+            right: -20px;
+        }
+        
+        /* 响应式设计 */
+        @media (min-width: 400px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 装饰元素 -->
+    <div class="mountain-decoration mountain-1"></div>
+    <div class="mountain-decoration mountain-2"></div>
+    
+    <header>
+        <div class="container">
+            <h1>东北地理风貌</h1>
+            <p class="subtitle">白山黑水的壮丽景观</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- 地理概览 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-globe-asia"></i> 地理概览</h2>
+            <p class="intro-text">东北地区位于中国东北部，包括辽宁、吉林、黑龙江三省和内蒙古东部，总面积约126万平方公里。这里地势多样，资源丰富，是中国重要的生态屏障和粮食生产基地。</p>
+            
+            <div class="feature-card">
+                <div class="card-title"><i class="fas fa-map-marked-alt"></i> 地理位置</div>
+                <p>东北地区地处东经115°-135°，北纬38°-53°之间，北接俄罗斯，东邻朝鲜，南濒渤海和黄海，西连内蒙古高原，具有重要的战略地位。</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="card-title"><i class="fas fa-layer-group"></i> 地形特征</div>
+                <p>东北地区地形多样，总体呈现"三山一原"格局：北部和东部为山地，中部为平原，西部为草原。地势大致呈马蹄形，三面环山，中部平原开阔。</p>
+            </div>
+        </div>
+        
+        <!-- 山脉高原 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-mountain"></i> 山脉高原</h2>
+            <p class="intro-text">东北地区山脉众多，主要分布在其东部和北部，构成了东北地区的地形骨架和生态屏障。</p>
+            
+            <div class="region-list">
+                <div class="region-item">
+<!--                    <div class="region-icon"><i class="fas fa-mountain"></i></div>-->
+                    <div class="region-info">
+                        <div class="region-title">长白山脉</div>
+                        <div class="region-desc">东北东部主要山脉，最高峰白云峰海拔2691米，是中朝界山，拥有天池等著名景观。</div>
+                    </div>
+                </div>
+                <div class="region-item">
+<!--                    <div class="region-icon"><i class="fas fa-tree"></i></div>-->
+                    <div class="region-info">
+                        <div class="region-title">大兴安岭</div>
+                        <div class="region-desc">东北西部主要山脉，是中国重要的林业基地，森林覆盖率超过70%。</div>
+                    </div>
+                </div>
+                <div class="region-item">
+<!--                    <div class="region-icon"><i class="fas fa-tree"></i></div>-->
+                    <div class="region-info">
+                        <div class="region-title">小兴安岭</div>
+                        <div class="region-desc">位于黑龙江中北部，是中国重要的红松林基地，生物多样性丰富。</div>
+                    </div>
+                </div>
+                <div class="region-item">
+<!--                    <div class="region-icon"><i class="fas fa-hill-rockslide"></i></div>-->
+                    <div class="region-info">
+                        <div class="region-title">辽东丘陵</div>
+                        <div class="region-desc">位于辽宁东部，是长白山地向西南的延伸部分，地形起伏和缓。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 河流湖泊 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-water"></i> 河流湖泊</h2>
+            <p class="intro-text">东北地区水系发达，河流纵横，湖泊众多，形成了丰富的水资源和湿地生态系统。</p>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-water"></i></div>
+                    <div class="feature-name">黑龙江</div>
+                    <div>中俄界河，全长4440公里，流域面积184.3万平方公里，是东北地区最长河流。</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-water"></i></div>
+                    <div class="feature-name">松花江</div>
+                    <div>黑龙江最大支流，全长1927公里，流域面积55.7万平方公里，是东北经济核心区。</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-water"></i></div>
+                    <div class="feature-name">辽河</div>
+                    <div>中国七大江河之一，全长1430公里，流域面积22.9万平方公里，是辽宁的母亲河。</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-lake"></i></div>
+                    <div class="feature-name">兴凯湖</div>
+                    <div>中俄界湖，面积4380平方公里，是中国东北地区最大淡水湖。</div>
+                </div>
+            </div>
+            
+            <div class="feature-card" style="margin-top: 15px;">
+                <div class="card-title"><i class="fas fa-water"></i> 湿地资源</div>
+                <p>东北地区湿地资源丰富，拥有三江平原湿地、松嫩平原湿地和辽河三角洲湿地等重要湿地，是众多珍稀鸟类和动物的栖息地。</p>
+            </div>
+        </div>
+        
+        <!-- 平原湿地 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-wheat-alt"></i> 平原湿地</h2>
+            <p class="intro-text">东北平原是中国最大的平原，由三江平原、松嫩平原和辽河平原组成，总面积约35万平方公里，是中国重要的商品粮基地。</p>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-tractor"></i></div>
+                    <div class="feature-name">松嫩平原</div>
+                    <div>位于黑龙江和吉林两省，面积约17万平方公里，是中国重要的玉米和大豆产区。</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-tractor"></i></div>
+                    <div class="feature-name">三江平原</div>
+                    <div>位于黑龙江东部，由黑龙江、松花江和乌苏里江冲积而成，是中国重要的水稻产区。</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-tractor"></i></div>
+                    <div class="feature-name">辽河平原</div>
+                    <div>位于辽宁中部，面积约5万平方公里，是东北经济最发达的地区。</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+                    <div class="feature-name">黑土地</div>
+                    <div>东北平原拥有肥沃的黑土地，有机质含量高，是中国最肥沃的土壤类型之一。</div>
+                </div>
+            </div>
+            
+            <div class="feature-card" style="margin-top: 15px;">
+                <div class="card-title"><i class="fas fa-leaf"></i> 生态价值</div>
+                <p>东北平原不仅是中国重要的粮食生产基地，还拥有丰富的湿地资源，是众多候鸟的迁徙通道和栖息地，具有重要的生态价值。</p>
+            </div>
+        </div>
+        
+        <!-- 气候特点 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-cloud-sun"></i> 气候特点</h2>
+            <p class="intro-text">东北地区属于温带季风气候，四季分明，冬季寒冷漫长，夏季温暖短促，降水集中在夏季。</p>
+            
+            <div class="feature-card">
+                <div class="card-title"><i class="fas fa-snowflake"></i> 冬季特征</div>
+                <p>东北冬季长达5-6个月，1月平均气温-30℃至-10℃，漠河曾记录-52.3℃的全国最低温。冬季降雪丰富，积雪期长。</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="card-title"><i class="fas fa-sun"></i> 夏季特征</div>
+                <p>东北夏季短促，7月平均气温20℃至24℃，降水集中在6-8月，年降水量350-700毫米，自东南向西北递减。</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="card-title"><i class="fas fa-wind"></i> 季风影响</div>
+                <p>东北地区受季风影响显著，冬季受蒙古高压控制，寒冷干燥；夏季受东南季风影响，温暖湿润。</p>
+            </div>
+        </div>
+    </div>
+    
+
+
+    <script>
+        // 导航栏点击事件
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // 在实际应用中，这里可以添加滚动到对应内容区域的逻辑
+                const sectionName = this.textContent;
+                alert(`切换到：${sectionName} 部分`);
+            });
+        });
+        
+        // 底部导航点击事件
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.nav-btn').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // 页面加载后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加触摸反馈效果
+            document.querySelectorAll('.nav-item, .nav-btn, .region-item').forEach(item => {
+                item.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                    this.style.opacity = '0.8';
+                });
+                
+                item.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                    this.style.opacity = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

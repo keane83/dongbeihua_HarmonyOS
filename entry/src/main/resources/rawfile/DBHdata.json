@@ -1,0 +1,326 @@
+{
+  "dialect": "东北话",
+  "source": "综合多个东北方言词典",
+  "total_words": 150,
+  "words": [
+    {
+      "word": "半儿拉",
+      "pinyin": "bàn er lā",
+      "meaning": "一半儿",
+      "example": "这饼我吃半儿拉，剩下的给你。"
+    },
+    {
+      "word": "波罗儿盖",
+      "pinyin": "bō ler gài er",
+      "meaning": "膝盖",
+      "example": "哎呀妈呀，波罗儿盖卡马路牙子上秃噜皮了！"
+    },
+    {
+      "word": "掰扯",
+      "pinyin": "bāi che",
+      "meaning": "分析，计算；讲道理",
+      "example": "咱俩得好好掰扯掰扯这事。"
+    },
+    {
+      "word": "白唬",
+      "pinyin": "bái hu",
+      "meaning": "能说（通常指能瞎说）",
+      "example": "别听他瞎白唬，没一句实话。"
+    },
+    {
+      "word": "备不住",
+      "pinyin": "bèi bu zhù",
+      "meaning": "有可能，也许",
+      "example": "天阴得这么沉，备不住要下雨。"
+    },
+    {
+      "word": "包源儿",
+      "pinyin": "bāo yuán er",
+      "meaning": "全部，全包了",
+      "example": "这堆水果我包源儿了，多少钱？"
+    },
+    {
+      "word": "冰流子",
+      "pinyin": "bīng liú zi",
+      "meaning": "冰柱",
+      "example": "房檐下挂着一排冰流子。"
+    },
+    {
+      "word": "扯蛋",
+      "pinyin": "chě dàn",
+      "meaning": "胡说八道",
+      "example": "别扯蛋了，说点正经的。"
+    },
+    {
+      "word": "呲哒",
+      "pinyin": "cī da",
+      "meaning": "训斥",
+      "example": "他因为迟到被领导呲哒了一顿。"
+    },
+    {
+      "word": "得瑟",
+      "pinyin": "dè se",
+      "meaning": "炫耀，不稳重",
+      "example": "有点成绩别瞎得瑟。"
+    },
+    {
+      "word": "膈应",
+      "pinyin": "gè ying",
+      "meaning": "讨厌，恶心",
+      "example": "这人真膈应，老说些没用的。"
+    },
+    {
+      "word": "急头白脸",
+      "pinyin": "jí tóu bái liǎn",
+      "meaning": "心急，脸色难看",
+      "example": "你急头白脸地干啥呢？慢慢说。"
+    },
+    {
+      "word": "嘚瑟",
+      "pinyin": "dè se",
+      "meaning": "炫耀，张扬",
+      "example": "有点成绩别瞎嘚瑟，低调点。"
+    },
+    {
+      "word": "唠嗑",
+      "pinyin": "lào kē",
+      "meaning": "聊天，交谈",
+      "example": "咱俩唠唠嗑，别急着走啊。"
+    },
+    {
+      "word": "秃噜皮",
+      "pinyin": "tū lu pí",
+      "meaning": "破皮，受伤",
+      "example": "走路看着点，别卡秃噜皮了。"
+    },
+    {
+      "word": "波灵盖儿",
+      "pinyin": "bō líng gài er",
+      "meaning": "膝盖",
+      "example": "波灵盖儿卡马路牙子上了。"
+    },
+    {
+      "word": "老鼻子",
+      "pinyin": "lǎo bí zi",
+      "meaning": "很多",
+      "example": "今天商场人老鼻子了。"
+    },
+    {
+      "word": "忽悠",
+      "pinyin": "hū you",
+      "meaning": "用花言巧语欺骗或劝说",
+      "example": "你别忽悠我了，我知道真相。"
+    },
+    {
+      "word": "埋汰",
+      "pinyin": "mái tai",
+      "meaning": "脏；用语言贬低",
+      "example": "这衣服太埋汰了，快洗洗。"
+    },
+    {
+      "word": "吭哧瘪肚",
+      "pinyin": "kēng chi biě dù",
+      "meaning": "说话吞吞吐吐，不流畅",
+      "example": "他吭哧瘪肚半天也没说明白。"
+    },
+    {
+      "word": "磨叽",
+      "pinyin": "mò ji",
+      "meaning": "拖拉，啰嗦",
+      "example": "别磨叽了，快点走吧。"
+    },
+    {
+      "word": "邪乎",
+      "pinyin": "xié hu",
+      "meaning": "特别厉害；夸张",
+      "example": "这天气冷得邪乎。"
+    },
+    {
+      "word": "稀罕",
+      "pinyin": "xī han",
+      "meaning": "喜欢；稀奇",
+      "example": "我挺稀罕这个小玩意儿的。"
+    },
+    {
+      "word": "舞舞玄玄",
+      "pinyin": "wǔ wu xuán xuan",
+      "meaning": "夸大其词，不实在",
+      "example": "他说话总是舞舞玄玄的。"
+    },
+    {
+      "word": "无极六兽",
+      "pinyin": "wú jí liù shòu",
+      "meaning": "百无聊赖",
+      "example": "放假在家待得我无极六兽的。"
+    },
+    {
+      "word": "得劲",
+      "pinyin": "děi jìn",
+      "meaning": "舒服，合适",
+      "example": "这把椅子坐着挺得劲。"
+    },
+    {
+      "word": "刺挠",
+      "pinyin": "cì nao",
+      "meaning": "痒",
+      "example": "后背有点刺挠，帮我挠挠。"
+    },
+    {
+      "word": "尬悠",
+      "pinyin": "gà you",
+      "meaning": "慢慢走动；摇晃",
+      "example": "他在那儿尬悠半天了也不干活。"
+    },
+    {
+      "word": "划魂儿",
+      "pinyin": "huà hún er",
+      "meaning": "猜疑，犯寻思",
+      "example": "我心里直划魂儿，这事靠谱吗？"
+    },
+    {
+      "word": "老疙瘩",
+      "pinyin": "lǎo gā da",
+      "meaning": "最小的孩子",
+      "example": "他是家里的老疙瘩，大家都疼他。"
+    },
+    {
+      "word": "耍熊",
+      "pinyin": "shuǎ xióng",
+      "meaning": "想不干了，耍赖",
+      "example": "干到一半他就耍熊不干了。"
+    },
+    {
+      "word": "尿性",
+      "pinyin": "niào xing",
+      "meaning": "有骨气，真汉子",
+      "example": "这人真尿性，说一不二。"
+    },
+    {
+      "word": "嗯呢",
+      "pinyin": "en ne",
+      "meaning": "是，表示同意",
+      "example": "问：'去吃饭吗？'答：'嗯呢。'"
+    },
+    {
+      "word": "扒拉",
+      "pinyin": "bā la",
+      "meaning": "拨弄；快速吃饭",
+      "example": "他扒拉几口饭就出门了。"
+    },
+    {
+      "word": "掰生",
+      "pinyin": "bāi sheng",
+      "meaning": "关系疏远",
+      "example": "他俩因为一点小事就掰生了。"
+    },
+    {
+      "word": "憋屈",
+      "pinyin": "biē qu",
+      "meaning": "烦闷，心里不痛快",
+      "example": "这事办得真憋屈。"
+    },
+    {
+      "word": "扯老婆舌",
+      "pinyin": "chě lǎo pó shé",
+      "meaning": "背后传瞎话，搬弄是非",
+      "example": "她可爱扯老婆舌了，少跟她说话。"
+    },
+    {
+      "word": "打奔儿",
+      "pinyin": "dǎ bēn er",
+      "meaning": "接吻；说话卡壳",
+      "example": "他说话总打奔儿。"
+    },
+    {
+      "word": "二虎八鸡",
+      "pinyin": "èr hǔ bā jī",
+      "meaning": "傻乎乎",
+      "example": "他二虎八鸡的，别跟他一般见识。"
+    },
+    {
+      "word": "格路",
+      "pinyin": "gé lù",
+      "meaning": "形容一个人不好相处，性格孤僻或古怪",
+      "example": "这人挺格路，不好接触。"
+    },
+    {
+      "word": "胡铁",
+      "pinyin": "hú tiě",
+      "meaning": "蝴蝶",
+      "example": "花丛里飞着几只胡铁烙。"
+    },
+    {
+      "word": "嚼腥",
+      "pinyin": "jiáo xing",
+      "meaning": "难侍候",
+      "example": "这人太嚼腥，不好伺候。"
+    },
+    {
+      "word": "卡尺卡尺",
+      "pinyin": "kǎ chi kǎ chi",
+      "meaning": "削（铅笔等）；教训人",
+      "example": "他把我铅笔卡尺卡尺削尖了。"
+    },
+    {
+      "word": "老么卡哧眼",
+      "pinyin": "lǎo me kā chī yǎn",
+      "meaning": "形容又老又丑",
+      "example": "他老么卡哧眼的，还挺爱打扮。"
+    },
+    {
+      "word": "妈另",
+      "pinyin": "mā ling",
+      "meaning": "蜻蜓",
+      "example": "河边有好多妈另在飞。"
+    },
+    {
+      "word": "念秧儿",
+      "pinyin": "niàn yāng er",
+
+      "meaning": "指桑骂槐；软磨硬泡",
+      "example": "他总念秧儿，想说啥不直说。"
+    },
+    {
+      "word": "七吃喀嚓",
+      "pinyin": "qī chi kā chā",
+      "meaning": "麻利，干净利落",
+      "example": "他干活七吃喀嚓，一会儿就完事了。"
+    },
+    {
+      "word": "赛脸",
+      "pinyin": "sài liǎn",
+      "meaning": "明知不对，故意那样做；得寸进尺",
+      "example": "这孩子真赛脸，越说越来劲。"
+    },
+    {
+      "word": "铁子",
+      "pinyin": "tiě zi",
+      "meaning": "情人；关系特别好的朋友",
+      "example": "他是我的铁子，有事肯定帮。"
+    },
+    {
+      "word": "五迷三道",
+      "pinyin": "wǔ mí sān dào",
+      "meaning": "迷迷糊糊，神志不清",
+      "example": "他喝得五迷三道的。"
+    },
+    {
+      "word": "稀里马哈",
+      "pinyin": "xī li mǎ hā",
+      "meaning": "稀里糊涂",
+      "example": "他做事稀里马哈的，总出错。"
+    },
+    {
+      "word": "洋了二正",
+      "pinyin": "yáng le èr zhèng",
+      "meaning": "精力不集中，吊儿郎当",
+      "example": "上课别洋了二正的，认真听讲。"
+    },
+    {
+      "word": "咋整",
+      "pinyin": "zǎ zhěng",
+      "meaning": "怎么办",
+      "example": "车坏了，这可咋整？"
+    }
+  ]
+}

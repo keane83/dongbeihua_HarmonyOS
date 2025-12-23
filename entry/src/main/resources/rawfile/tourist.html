@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>东北旅游景点 - 白山黑水的壮丽风光</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-red: #be3f28;
+            --accent-gold: #D4AF37;
+            --dark-red: #6a261a;
+            --light-beige: #F5F5DC;
+            --text-dark: #333;
+            --text-light: #fff;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a361a 0%, var(--primary-red) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(to bottom, var(--dark-red), var(--primary-red));
+            color: var(--text-light);
+            padding: 20px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        
+        .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-align: center;
+        }
+
+        
+        /* 内容区域 */
+        .content-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            color: var(--text-dark);
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--accent-gold);
+        }
+        
+        .intro-text {
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        /* 景点卡片样式 */
+        .attraction-card {
+            background: var(--light-beige);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-red);
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            color: var(--primary-red);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* 景点网格 */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .attraction-item {
+            background: rgba(139, 0, 0, 0.05);
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid rgba(139, 0, 0, 0.1);
+        }
+        
+        .attraction-icon {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            margin-bottom: 8px;
+        }
+        
+        .attraction-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--primary-red);
+        }
+        
+        /* 景点列表 */
+        .attraction-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .attraction-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-gold);
+        }
+        
+        .attraction-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .attraction-info {
+            flex: 1;
+        }
+        
+        .attraction-title {
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        
+        .attraction-desc {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+
+        
+        /* 装饰元素 */
+        .mountain-decoration {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse 20s linear infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 0.3; }
+        }
+        
+        .mountain-1 {
+            top: 10%;
+            left: -20px;
+        }
+        
+        .mountain-2 {
+            bottom: 20%;
+            right: -20px;
+        }
+        
+        /* 响应式设计 */
+        @media (min-width: 400px) {
+            .attractions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 装饰元素 -->
+    <div class="mountain-decoration mountain-1"></div>
+    <div class="mountain-decoration mountain-2"></div>
+    
+    <header>
+        <div class="container">
+            <h1>东北旅游景点</h1>
+            <p class="subtitle">探索白山黑水的壮丽风光</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- 自然风光 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-mountain"></i> 自然风光</h2>
+            <p class="intro-text">东北地区拥有丰富的自然资源，壮丽的山脉、清澈的湖泊和广袤的森林构成了独特的自然景观。</p>
+            
+            <div class="attractions-grid">
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-mountain"></i></div>
+                    <div class="attraction-name">长白山</div>
+                    <div>中国十大名山之一，拥有天池、瀑布、温泉等自然景观，是东北地区最著名的旅游胜地。</div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-tree"></i></div>
+                    <div class="attraction-name">大兴安岭</div>
+                    <div>中国最大的原始林区，森林覆盖率超过70%，是生态旅游和避暑胜地。</div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-water"></i></div>
+                    <div class="attraction-name">镜泊湖</div>
+                    <div>中国最大的高山堰塞湖，湖水清澈如镜，四周群山环抱，风景如画。</div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-water"></i></div>
+                    <div class="attraction-name">五大连池</div>
+                    <div>世界地质公园，拥有14座火山和5个相连的湖泊，地质景观独特。</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 冰雪世界 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-snowflake"></i> 冰雪世界</h2>
+            <p class="intro-text">东北地区冬季漫长，冰雪资源丰富，形成了独特的冰雪旅游文化。</p>
+            
+            <div class="attraction-list">
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-igloo"></i></div>
+                    <div class="attraction-info">
+                        <div class="attraction-title">哈尔滨冰雪大世界</div>
+                        <div class="attraction-desc">世界最大的冰雪主题公园，集冰雕、雪雕、冰灯于一体，每年冬季吸引数百万游客。</div>
+                    </div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-snowman"></i></div>
+                    <div class="attraction-info">
+                        <div class="attraction-title">吉林雾凇岛</div>
+                        <div class="attraction-desc">冬季雾凇景观堪称奇观，玉树琼枝的景色吸引无数摄影爱好者和游客。</div>
+                    </div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-skiing"></i></div>
+                    <div class="attraction-info">
+                        <div class="attraction-title">亚布力滑雪场</div>
+                        <div class="attraction-desc">中国最大的滑雪场，拥有完善的设施和优质的雪质，是滑雪爱好者的天堂。</div>
+                    </div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-snowflake"></i></div>
+                    <div class="attraction-info">
+                        <div class="attraction-title">中国雪乡</div>
+                        <div class="attraction-desc">独特的雪景和民俗文化，被誉为"中国冬天开始的地方"，冬季景色如童话世界。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 历史古迹 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-landmark"></i> 历史古迹</h2>
+            <p class="intro-text">东北地区历史悠久，拥有丰富的历史文化遗产和古迹。</p>
+            
+            <div class="attraction-list">
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-monument"></i></div>
+                    <div class="attraction-info">
+                        <div class="attraction-title">沈阳故宫</div>
+                        <div class="attraction-desc">中国现存完整的两座宫殿建筑群之一，是清朝初期的皇宫，具有重要的历史文化价值。</div>
+                    </div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-archway"></i></div>
+                    <div class="attraction-info">
+                        <div class="attraction-title">伪满皇宫博物院</div>
+                        <div class="attraction-desc">伪满洲国时期的皇宫，现为博物馆，展示了东北近代历史的重要一页。</div>
+                    </div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-dragon"></i></div>
+                    <div class="attraction-info">
+                        <div class="attraction-title">北陵公园</div>
+                        <div class="attraction-desc">清昭陵，清朝第二位皇帝皇太极的陵墓，是东北地区规模最大的帝王陵寝之一。</div>
+                    </div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-torii-gate"></i></div>
+                    <div class="attraction-info">
+                        <div class="attraction-title">旅顺口炮台</div>
+                        <div class="attraction-desc">近代军事要塞，见证了中日甲午战争和日俄战争的历史，具有重要的历史意义。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 城市风情 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-city"></i> 城市风情</h2>
+            <p class="intro-text">东北地区的城市各具特色，融合了传统与现代，展现了独特的城市魅力。</p>
+            
+            <div class="attraction-list">
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-building"></i></div>
+                    <div class="attraction-info">
+                         <div class="attraction-title">哈尔滨中央大街</div>
+                         <div class="attraction-desc">拥有百年历史的商业街，汇集了欧洲风格建筑，被誉为"东方小巴黎"。</div>
+                    </div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-ship"></i></div>
+                    <div class="attraction-info">
+                    <div class="attraction-title">大连星海广场</div>
+                    <div class="attraction-desc">亚洲最大的城市广场，临海而建，有音乐喷泉、雕塑和各种娱乐设施。</div>
+                    </div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-pagoda"></i></div>
+                    <div class="attraction-info">
+                    <div class="attraction-title">长春净月潭</div>
+                    <div class="attraction-desc">国家5A级旅游景区，湖光山色相映成趣，是长春市的"城市绿肺"。</div>
+                    </div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-bridge"></i></div>
+                    <div class="attraction-info">
+                    <div class="attraction-title">沈阳中街</div>
+                    <div class="attraction-desc">中国第一条商业步行街，历史悠久，商业繁荣，是沈阳的商业中心。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 旅游贴士 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> 旅游贴士</h2>
+            <p class="intro-text">东北地区四季分明，每个季节都有不同的旅游体验，以下是一些实用的旅游建议：</p>
+            
+            <div class="attraction-card">
+                <div class="card-title"><i class="fas fa-snowflake"></i> 冬季旅游</div>
+                <p>东北冬季寒冷，气温可达-30℃以下，需准备保暖衣物，如羽绒服、保暖内衣、帽子、手套等。最佳旅游时间为12月至次年2月，可体验冰雪活动和观赏冰雕雪雕。</p>
+            </div>
+            
+            <div class="attraction-card">
+                <div class="card-title"><i class="fas fa-leaf"></i> 夏季旅游</div>
+                <p>东北夏季凉爽，是避暑胜地，平均气温20-25℃。最佳旅游时间为6月至8月，可游览自然风光和避暑度假。需准备防晒用品和雨具。</p>
+            </div>
+            
+            <div class="attraction-card">
+                <div class="card-title"><i class="fas fa-utensils"></i> 美食推荐</div>
+                <p>东北菜以炖菜、烧烤和面食为主，口味浓郁。推荐尝试锅包肉、东北乱炖、烧烤、饺子等特色美食。冬季可品尝热乎乎的酸菜白肉和火锅。</p>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        
+        // 页面加载后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 添加触摸反馈效果
+            document.querySelectorAll('.nav-item, .nav-btn, .attraction-item').forEach(item => {
+                item.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                    this.style.opacity = '0.8';
+                });
+                
+                item.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                    this.style.opacity = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

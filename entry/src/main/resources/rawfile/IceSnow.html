@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>东北冰雪文化 - 冰雪奇缘的北国风光</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1e3a5f;
+            --accent-ice: #4fc3f7;
+            --dark-blue: #0d2b4e;
+            --light-blue: #e1f5fe;
+            --text-dark: #333;
+            --text-light: #fff;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0d2b4e 0%, var(--primary-blue) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 15px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(to bottom, var(--dark-blue), var(--primary-blue));
+            color: var(--text-light);
+            padding: 20px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        
+        .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-align: center;
+        }
+        
+        /* 导航栏 */
+        nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            background: rgba(0, 0, 0, 0.2);
+            margin-top: 10px;
+        }
+        
+        .nav-item {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .nav-item.active {
+            color: var(--accent-ice);
+            font-weight: bold;
+        }
+        
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: var(--accent-ice);
+        }
+        
+        /* 内容区域 */
+        .content-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            color: var(--text-dark);
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-ice);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--accent-ice);
+        }
+        
+        .intro-text {
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        /* 卡片样式 */
+        .feature-card {
+            background: var(--light-blue);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-blue);
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* 历史时间线 */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            margin-top: 20px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary-blue);
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-ice);
+            border: 2px solid var(--primary-blue);
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+        
+        /* 冰雪活动 */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .feature-item {
+            background: rgba(30, 58, 95, 0.05);
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid rgba(30, 58, 95, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+        
+        .feature-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--primary-blue);
+        }
+        
+        /* 冰雪景点 */
+        .attraction-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .attraction-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: rgba(79, 195, 247, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-ice);
+        }
+        
+        .attraction-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .attraction-info {
+            flex: 1;
+        }
+        
+        .attraction-title {
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        
+        .attraction-desc {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        /* 底部导航 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            background: var(--dark-blue);
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+            padding: 5px;
+        }
+        
+        .nav-btn.active {
+            color: var(--accent-ice);
+        }
+        
+        .nav-icon {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+        
+        /* 雪花装饰元素 */
+        .snowflake {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.5);
+            z-index: -1;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            from { transform: translateY(-100px) rotate(0deg); }
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+        
+        /* 响应式设计 */
+        @media (min-width: 400px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 雪花装饰 -->
+    <div id="snowflakes"></div>
+    
+    <header>
+        <div class="container">
+            <h1>东北冰雪文化</h1>
+            <p class="subtitle">冰雪奇缘的北国风光</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- 冰雪文化简介 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-snowflake"></i> 冰雪文化简介</h2>
+            <p class="intro-text">东北地区是中国冬季最长、降雪最丰富的地区，形成了独特的冰雪文化。这种文化不仅体现在冰雪景观和冰雪活动上，更融入到东北人民的生活方式和精神世界中。</p>
+            
+            <div class="feature-card">
+                <div class="card-title"><i class="fas fa-history"></i> 历史渊源</div>
+                <p>东北冰雪文化源远流长，古代东北少数民族在严酷的冰雪环境中创造了独特的生存智慧和文化传统。随着时代发展，冰雪从生存挑战转变为旅游资源和文化符号。</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">古代</div>
+                    <div>东北少数民族在冰雪环境中形成独特的生存文化</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">20世纪初</div>
+                    <div>哈尔滨等地开始举办冰雪活动，冰雪文化初步形成</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1985年</div>
+                    <div>哈尔滨举办第一届冰雪节，冰雪文化走向成熟</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">21世纪</div>
+                    <div>东北冰雪文化成为重要的旅游资源和地区名片</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 冰雪活动 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-skiing"></i> 冰雪活动</h2>
+            <p class="intro-text">东北地区冬季漫长，冰雪活动丰富多彩，既有传统民俗活动，也有现代冰雪运动。</p>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-snowboarding"></i></div>
+                    <div class="feature-name">滑雪运动</div>
+                    <div>东北拥有亚布力、长白山等世界级滑雪场，吸引全球滑雪爱好者</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-icicles"></i></div>
+                    <div class="feature-name">冰雕观赏</div>
+                    <div>哈尔滨冰雪大世界、冰灯游园会展示精美冰雕艺术</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-fish"></i></div>
+                    <div class="feature-name">冬捕活动</div>
+                    <div>查干湖冬捕等传统渔猎活动展现北方渔猎文化</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-temperature-low"></i></div>
+                    <div class="feature-name">冰雪节庆</div>
+                    <div>各地举办冰雪节、冰雕比赛等节庆活动</div>
+                </div>
+            </div>
+            
+            <div class="feature-card" style="margin-top: 15px;">
+                <div class="card-title"><i class="fas fa-child"></i> 传统冰雪游戏</div>
+                <p>抽冰嘎、滑冰车、打雪仗等传统冰雪游戏是东北人冬季的重要娱乐方式，代代相传。</p>
+            </div>
+        </div>
+        
+        <!-- 冰雪景点 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-mountain"></i> 冰雪景点</h2>
+            <p class="intro-text">东北地区拥有众多著名的冰雪旅游景点，每年冬季吸引大量游客。</p>
+            
+            <div class="attraction-list">
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-igloo"></i></div>
+                    <div class="attraction-info">
+                        <div class="attraction-title">哈尔滨冰雪大世界</div>
+                        <div class="attraction-desc">世界最大的冰雪主题公园，集冰雕、雪雕、冰灯于一体</div>
+                    </div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-tree"></i></div>
+                    <div class="attraction-info">
+                        <div class="attraction-title">吉林雾凇岛</div>
+                        <div class="attraction-desc">冬季雾凇景观堪称奇观，玉树琼枝的景色吸引无数摄影爱好者</div>
+                    </div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-water"></i></div>
+                    <div class="attraction-info">
+                        <div class="attraction-title">长白山天池</div>
+                        <div class="attraction-desc">冬季天池银装素裹，与周围雪山构成壮丽画卷</div>
+                    </div>
+                </div>
+                <div class="attraction-item">
+                    <div class="attraction-icon"><i class="fas fa-snowman"></i></div>
+                    <div class="attraction-info">
+                        <div class="attraction-title">中国雪乡</div>
+                        <div class="attraction-desc">独特的雪景和民俗文化，被誉为"中国冬天开始的地方"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 冰雪艺术 -->
+        <div class="content-section">
+            <h2 class="section-title"><i class="fas fa-palette"></i> 冰雪艺术</h2>
+            <p class="intro-text">冰雪不仅是自然景观，也是艺术创作的灵感源泉。</p>
+            
+            <div class="feature-card">
+                <div class="card-title"><i class="fas fa-monument"></i> 冰雕雪雕</div>
+                <p>东北冰雕雪雕艺术世界闻名，哈尔滨国际冰雪节是世界四大冰雪节之一，展示各种精美冰雕雪雕作品。</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="card-title"><i class="fas fa-music"></i> 冰雪主题艺术</div>
+                <p>冰雪主题的音乐、舞蹈、戏剧等艺术形式在东北地区蓬勃发展，展现冰雪文化的多元魅力。</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="card-title"><i class="fas fa-camera"></i> 冰雪摄影</div>
+                <p>东北独特的冰雪景观为摄影爱好者提供了丰富素材，冰雪摄影已成为重要的艺术门类。</p>
+            </div>
+        </div>
+    </div>
+    
+
+
+    <script>
+        // 创建雪花效果
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const snowflakeCount = 20;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = '❄';
+                
+                // 随机位置和大小
+                const left = Math.random() * 100;
+                const size = Math.random() * 20 + 10;
+                const duration = Math.random() * 10 + 5;
+                const delay = Math.random() * 5;
+                
+                snowflake.style.left = `${left}%`;
+                snowflake.style.fontSize = `${size}px`;
+                snowflake.style.animationDuration = `${duration}s`;
+                snowflake.style.animationDelay = `${delay}s`;
+                
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+
+  
+
+        
+        // 页面加载后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            createSnowflakes();
+            
+            // 添加触摸反馈效果
+            document.querySelectorAll('.nav-item, .nav-btn, .attraction-item').forEach(item => {
+                item.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                    this.style.opacity = '0.8';
+                });
+                
+                item.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                    this.style.opacity = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
