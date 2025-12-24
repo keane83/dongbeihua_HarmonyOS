@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>方言词典</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #FFECD2B7;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+        }
+        #pdf-container {
+            width: 100%;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .loading {
+            text-align: center;
+            color: #333;
+            font-size: 16px;
+            padding: 20px;
+            margin-top: 50%;
+        }
+        .error {
+            text-align: center;
+            color: #d32f2f;
+            font-size: 16px;
+            padding: 20px;
+            margin-top: 50%;
+        }
+        canvas {
+            display: block;
+            margin: 10px auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background: white;
+        }
+        .page-info {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            padding: 10px;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 8px 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+    <!-- 使用本地文件加载 PDF.js -->
+    <script src="pdf.min.js"></script>
+</head>
+<body>
+    <div id="pdf-container">
+        <div class="loading">正在加载 PDF...</div>
+    </div>
+    <div id="page-info" class="page-info" style="display: none;"></div>
+    
+    <script>
+        // 配置 PDF.js worker（使用本地文件）
+        if (typeof pdfjsLib !== 'undefined') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
+        }
+
+        const container = document.getElementById('pdf-container');
+        const pageInfo = document.getElementById('page-info');
+        let currentPage = 1;
+        let totalPages = 0;
+        let pdfDoc = null;
+
+        // 从 base64 加载 PDF
+        function loadPdfFromBase64(base64Data) {
+            if (typeof pdfjsLib === 'undefined') {
+                container.innerHTML = '<div class="error">PDF.js 库加载失败</div>';
+                return;
+            }
+
+            // 将 base64 转换为 Uint8Array
+            const binaryString = atob(base64Data);
+            const bytes = new Uint8Array(binaryString.length);
+            for (let i = 0; i < binaryString.length; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+
+            // 使用 PDF.js 加载
+            pdfjsLib.getDocument({ data: bytes }).promise.then(function(pdf) {
+                pdfDoc = pdf;
+                totalPages = pdf.numPages;
+                console.log('PDF 加载成功，共 ' + totalPages + ' 页');
+                
+                container.innerHTML = '';
+                pageInfo.style.display = 'block';
+                updatePageInfo();
+                
+                // 渲染所有页面
+                for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+                    renderPage(pageNum);
+                }
+            }).catch(function(error) {
+                console.error('PDF 加载失败:', error);
+                container.innerHTML = '<div class="error">PDF 加载失败: ' + error.message + '</div>';
+            });
+        }
+
+        // 暴露函数给外部调用
+        window.loadPdfFromBase64 = loadPdfFromBase64;
+
+        // 初始加载提示
+        function showLoading() {
+            container.innerHTML = '<div class="loading">正在等待 PDF 数据...</div>';
+        }
+
+        // 渲染单页
+        function renderPage(pageNum) {
+            pdfDoc.getPage(pageNum).then(function(page) {
+                const scale = 1.5; // 缩放比例，可以根据需要调整
+                const viewport = page.getViewport({ scale: scale });
+                
+                const canvas = document.createElement('canvas');
+                const context = canvas.getContext('2d');
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+                canvas.id = 'page-' + pageNum;
+                
+                container.appendChild(canvas);
+                
+                const renderContext = {
+                    canvasContext: context,
+                    viewport: viewport
+                };
+                
+                page.render(renderContext).promise.then(function() {
+                    console.log('页面 ' + pageNum + ' 渲染完成');
+                });
+            }).catch(function(error) {
+                console.error('页面 ' + pageNum + ' 渲染失败:', error);
+            });
+        }
+
+        // 更新页面信息
+        function updatePageInfo() {
+            pageInfo.textContent = '第 ' + currentPage + ' 页 / 共 ' + totalPages + ' 页';
+        }
+
+        // 页面加载完成后显示加载提示
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', showLoading);
+        } else {
+            showLoading();
+        }
+
+        // 监听滚动，更新当前页信息
+        container.addEventListener('scroll', function() {
+            const scrollTop = container.scrollTop;
+            const pageHeight = container.scrollHeight / totalPages;
+            const newPage = Math.floor(scrollTop / pageHeight) + 1;
+            if (newPage !== currentPage && newPage >= 1 && newPage <= totalPages) {
+                currentPage = newPage;
+                updatePageInfo();
+            }
+        });
+    </script>
+</body>
+</html>

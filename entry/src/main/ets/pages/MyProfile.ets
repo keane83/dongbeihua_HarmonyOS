@@ -207,18 +207,12 @@ export struct MyProfile {
     .width('100%')
     .height('100%')
     .backgroundColor($r('app.color.section_bg'))
+    .expandSafeArea()
   }
 
   @Builder
   buildHeader() {
     Row() {
-      Button('←')
-        .fontSize(20)
-        .fontColor($r('app.color.text_primary'))
-        .backgroundColor(Color.Transparent)
-        .margin({ right: 12 })
-        .onClick(() => router.back())
-
       Text('我的东北话')
         .fontSize(18)
         .fontWeight(FontWeight.Bold)
@@ -299,10 +293,10 @@ export struct MyProfile {
             Text(item.title)
               .fontSize(16)
               .fontWeight(FontWeight.Medium)
-              .fontColor(item.unlocked ? $r('app.color.text_primary') : $r('app.color.text_secondary'))
+              .fontColor(item.unlocked ? '#333333' : '#666666')
             Text(item.desc)
               .fontSize(12)
-              .fontColor($r('app.color.text_secondary'))
+              .fontColor('#666666')
           }
           .flexGrow(1)
         }

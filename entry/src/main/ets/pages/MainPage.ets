@@ -697,14 +697,18 @@ export struct MainPage {
           // .padding({ left: 16, right: 16, bottom: 20 })
         }
         .width('100%')
-        .backgroundColor($r('app.color.section_bg'))
+        //.backgroundColor($r('app.color.section_bg'))
+        .backgroundColor(Color.Transparent)
         .padding({ left: 16, right: 16})
+        .expandSafeArea()
       }
+      .expandSafeArea()
 
       }
       .width('100%')
       .height('100%')
-      .backgroundColor($r('app.color.section_bg'))
+      .expandSafeArea()
+      // .backgroundColor($r('app.color.section_bg'))
 
     }
   }

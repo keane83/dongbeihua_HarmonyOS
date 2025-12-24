@@ -4,6 +4,7 @@ import { PkArena } from '../pages/PkArena'
 import { formProvider } from '@kit.FormKit';
 import { JokePage } from '../pages/JokePage'
 import { Culture }  from '../pages/Culture'
+import { TextbookPage } from '../pages/TextbookPage'
 import { MyProfile } from '../pages/MyProfile'
 
 @Entry
@@ -23,6 +24,7 @@ struct Index {
     { name: "挑战", icon: $r('sys.symbol.bolt_fill'), htmlPath: "testYourDog.html" },
     { name: "文化", icon: $r('sys.symbol.matebook_fill'), htmlPath: "dogAgeTest.html" },
     { name: "段子", icon: $r('sys.symbol.face_smiling_fill'), htmlPath: "dogAgeTest.html" },
+    { name: "教科书", icon: $r('sys.symbol.book'), htmlPath: "textbook.html" },
     { name: "我的", icon: $r('sys.symbol.person_fill'), htmlPath: "profile.html" }
   ];
 
@@ -67,9 +69,14 @@ struct Index {
         .tabBar(this.TabBuilder(3))
 
         TabContent() {
-          MyProfile()
+          TextbookPage()
         }
         .tabBar(this.TabBuilder(4))
+
+        TabContent() {
+          MyProfile()
+        }
+        .tabBar(this.TabBuilder(5))
 
       }
       .vertical(false)
@@ -96,14 +103,12 @@ struct Index {
         console.info(index.toString())
       })
       .width('100%')
+      .expandSafeArea()
       .backgroundColor('#FFECD2B7');
-
-
     }
     .width('100%')
     .height('100%')
     .expandSafeArea()
-
   }
 }
 
