@@ -6,6 +6,7 @@ import { JokePage } from '../pages/JokePage'
 import { Culture }  from '../pages/Culture'
 import { TextbookPage } from '../pages/TextbookPage'
 import { MyProfile } from '../pages/MyProfile'
+import { DongPinPage } from '../pages/DongPinPage'
 
 @Entry
 @Component
@@ -21,10 +22,11 @@ struct Index {
 
   private tabData: TabItem[] = [
     { name: "首页", icon: $r('sys.symbol.house_fill'), htmlPath: "home.html" },
+    { name: "东拼", icon: $r('sys.symbol.picture_on_square'), htmlPath: "dongpin.html" },
     { name: "挑战", icon: $r('sys.symbol.bolt_fill'), htmlPath: "testYourDog.html" },
     { name: "文化", icon: $r('sys.symbol.matebook_fill'), htmlPath: "dogAgeTest.html" },
     { name: "段子", icon: $r('sys.symbol.face_smiling_fill'), htmlPath: "dogAgeTest.html" },
-    { name: "教科书", icon: $r('sys.symbol.book'), htmlPath: "textbook.html" },
+    { name: "教科书", icon: $r('sys.symbol.ebook'), htmlPath: "textbook.html" },
     { name: "我的", icon: $r('sys.symbol.person_fill'), htmlPath: "profile.html" }
   ];
 
@@ -53,30 +55,37 @@ struct Index {
         .tabBar(this.TabBuilder(0))
 
         TabContent() {
-          PkArena()
+          DongPinPage()
+            .expandSafeArea()
         }
         .tabBar(this.TabBuilder(1))
+        .expandSafeArea()
+
+        TabContent() {
+          PkArena()
+        }
+        .tabBar(this.TabBuilder(2))
 
         TabContent() {
           Culture()
         }
-        .tabBar(this.TabBuilder(2))
+        .tabBar(this.TabBuilder(3))
 
         TabContent() {
           JokePage()
           // Web({ src : $rawfile('jokeData.html'), controller: this.webcontroller })
         }
-        .tabBar(this.TabBuilder(3))
+        .tabBar(this.TabBuilder(4))
 
         TabContent() {
           TextbookPage()
         }
-        .tabBar(this.TabBuilder(4))
+        .tabBar(this.TabBuilder(5))
 
         TabContent() {
           MyProfile()
         }
-        .tabBar(this.TabBuilder(5))
+        .tabBar(this.TabBuilder(6))
 
       }
       .vertical(false)

@@ -16,6 +16,7 @@
     "pages/TouristPage",
     "pages/TwoArtPage",
     "pages/StudyPage",
-    "pages/MyProfile"
+    "pages/MyProfile",
+    "pages/PuzzlePage"
   ]
 }
