@@ -99,15 +99,19 @@ export struct Dictionary {
     Column() {
       // 顶部标题栏
       this.buildHeader()
-      
-      // 搜索栏
-      this.buildSearchBar()
-      
 
-      
-      // 词汇列表
-      this.buildWordList()
+      Column(){
+        // 搜索栏
+        this.buildSearchBar()
+
+        // 词汇列表
+        this.buildWordList()
+
+      }
+      .padding(16)
+
     }
+
     .width('100%')
     .height('100%')
     .backgroundColor('#FFFFFF')
@@ -157,8 +161,6 @@ export struct Dictionary {
 
     }
     .width('100%')
-    .padding(16)
-    .backgroundColor($r('app.color.small_card_bg'))
   }
 
 
@@ -184,8 +186,13 @@ export struct Dictionary {
         })
       }
       .width('100%')
-      .flexGrow(1)
-      .divider({ strokeWidth: 1, color: '#E0E0E0' })
+      // .flexGrow(1)
+      .divider({ strokeWidth: 1, color: '#fff8f2f2' })
+      .margin({bottom:50 })
+
+      Blank().layoutWeight(0.5)
+        .height(500)
+        .margin({top:100,bottom:200 })
     }
   }
 
@@ -223,6 +230,7 @@ export struct Dictionary {
     .padding(20)
     .backgroundColor($r('app.color.small_card_bg'))
     .border({color : $r('app.color.text_secondary') , width :2})
-    .margin({ top:10, bottom:5 })
+    .margin({ top:10, bottom:15 })
+    .borderRadius(16)
   }
 }

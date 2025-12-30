@@ -66,10 +66,10 @@ struct Index {
         }
         .tabBar(this.TabBuilder(2))
 
-        TabContent() {
-          Culture()
-        }
-        .tabBar(this.TabBuilder(3))
+        // TabContent() {
+        //   Culture()
+        // }
+        // .tabBar(this.TabBuilder(3))
 
         TabContent() {
           JokePage()

@@ -46,7 +46,7 @@
     },
     {
       "name": "bg_forth",
-      "value": "#FFE55858"
+      "value": "#FFE59595"
     },
     {
       "name": "vibrant_pink",
@@ -94,7 +94,7 @@
     },
     {
       "name": "forbid",
-      "value": "#E5E5E5"
+      "value": "#FF999696"
     },
     {
       "name": "allow",

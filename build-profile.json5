@@ -5,13 +5,13 @@
         "name": "default",
         "type": "HarmonyOS",
         "material": {
-          "certpath": "/Users/keane/.ohos/config/default_DongBeiHua_WVvHSSuQpKnV4DgbF5D0KMlkPPaXTtQr00uYnJB0rrw=.cer",
+          "certpath": "/Users/Zhuanz2/.ohos/config/default_dongbeihua_HarmonyOS_n26naMMbxX5QjjlAj77aoMTDCUuuEofkp7yM5Lv-Gkw=.cer",
           "keyAlias": "debugKey",
-          "keyPassword": "0000001A3C7BEE30ACF918A45D7BED192195C49CF9461CF3E40D3E4A237E52D6112A7990B9644C511D02",
-          "profile": "/Users/keane/.ohos/config/default_DongBeiHua_WVvHSSuQpKnV4DgbF5D0KMlkPPaXTtQr00uYnJB0rrw=.p7b",
+          "keyPassword": "0000001BE31AA96919C7422B197CAE8A49864D0E65A41309A13A514A1F157676C60C437C2284F51B1CE9A4",
+          "profile": "/Users/Zhuanz2/.ohos/config/default_dongbeihua_HarmonyOS_n26naMMbxX5QjjlAj77aoMTDCUuuEofkp7yM5Lv-Gkw=.p7b",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "/Users/keane/.ohos/config/default_DongBeiHua_WVvHSSuQpKnV4DgbF5D0KMlkPPaXTtQr00uYnJB0rrw=.p12",
-          "storePassword": "0000001A4AE516D9B7B237D10B51310BEE221E9CA984D8DD7C77655B7909260A8708FB8E8CBB38524D6D"
+          "storeFile": "/Users/Zhuanz2/.ohos/config/default_dongbeihua_HarmonyOS_n26naMMbxX5QjjlAj77aoMTDCUuuEofkp7yM5Lv-Gkw=.p12",
+          "storePassword": "0000001B79A15849743D5603DFA2808831069FD4C31788AC51EE7603D0ED827208DF2BB9377E53D15456A6"
         }
       }
     ],

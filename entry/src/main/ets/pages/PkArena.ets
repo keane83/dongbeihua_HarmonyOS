@@ -1,5 +1,6 @@
 import router from '@ohos.router';
 import { util } from '@kit.ArkTS';
+import preferences from '@ohos.data.preferences';
 
 // 定义题目接口
 interface Question {
@@ -24,12 +25,22 @@ interface DialectData {
   total_words: number;
   words: DialectWord[];
 }
+
+// 定义级别接口
+interface Level {
+  id: number;
+  name: string;
+  wordCount: number;
+  timeLimit: number; // 秒
+  unlocked: boolean;
+  completed: boolean;
+  rating: string; // SSS, SS, S, A, B, C
+}
 @Entry
 @Component
 export struct PkArena {
   @State currentQuestion: number = 0;
   @State score: number = 0;
-  // 去掉计时功能
   @State timeLeft: number = 0;
   @State isGameStarted: boolean = false;
   @State isGameEnded: boolean = false;
@@ -39,9 +50,26 @@ export struct PkArena {
   @State questions: Question[] = [];
   @State isLoading: boolean = true;
   @State progress: number = 0;
+  @State selectedLevel: number = -1; // 选中的级别
+  @State showLevelSelection: boolean = true; // 显示级别选择界面
+  
+  // 级别数据
+  @State levels: Level[] = [
+    { id: 1, name: '5词', wordCount: 5, timeLimit: 30, unlocked: true, completed: false, rating: '' },
+    { id: 2, name: '10词', wordCount: 10, timeLimit: 30, unlocked: false, completed: false, rating: '' },
+    { id: 3, name: '15词', wordCount: 15, timeLimit: 30, unlocked: false, completed: false, rating: '' },
+    { id: 4, name: '20词', wordCount: 20, timeLimit: 30, unlocked: false, completed: false, rating: '' },
+    { id: 5, name: '25词', wordCount: 25, timeLimit: 30, unlocked: false, completed: false, rating: '' },
+    { id: 6, name: '30词', wordCount: 30, timeLimit: 30, unlocked: false, completed: false, rating: '' },
+    { id: 7, name: '35词', wordCount: 35, timeLimit: 30, unlocked: false, completed: false, rating: '' },
+    { id: 8, name: '40词', wordCount: 40, timeLimit: 30, unlocked: false, completed: false, rating: '' },
+    { id: 9, name: '45词', wordCount: 45, timeLimit: 30, unlocked: false, completed: false, rating: '' }
+  ];
+  
+  private dataPreferences: preferences.Preferences | null = null;
 
   // 从JSON文件加载数据并生成题目
-  async loadQuestions() {
+  async loadQuestions(wordCount: number) {
     try {
       const context = getContext(this) as Context;
       const resourceManager = context.resourceManager;
@@ -49,13 +77,100 @@ export struct PkArena {
       const jsonStr = new util.TextDecoder('utf-8').decode(rawFileContent);
       const data: DialectData = JSON.parse(jsonStr) as DialectData;
       
-      // 从数据中随机选择10个词汇生成题目
-      const selectedWords = this.getRandomWords(data.words, 10);
+      // 根据级别选择对应数量的词汇生成题目
+      const selectedWords = this.getRandomWords(data.words, wordCount);
       this.questions = this.generateQuestions(selectedWords);
       this.isLoading = false;
     } catch (error) {
       console.error('加载数据失败:', error);
       this.isLoading = false;
+    }
+  }
+  
+  // 初始化级别解锁状态
+  async initLevels() {
+    try {
+      const context = getContext(this) as Context;
+      this.dataPreferences = await preferences.getPreferences(context, 'pk_arena_data');
+      
+      // 加载已完成的级别
+      const completedLevels = await this.dataPreferences.get('completedLevels', '[]') as string;
+      const completedIds = JSON.parse(completedLevels) as number[];
+      
+      // 加载评级
+      const ratings = await this.dataPreferences.get('levelRatings', '{}') as string;
+      const ratingMap = JSON.parse(ratings) as Record<string, string>;
+      
+      // 更新级别状态
+      this.levels.forEach((level, index) => {
+        // 第一个级别默认解锁
+        if (index === 0) {
+          level.unlocked = true;
+        } else {
+          // 如果前一个级别已完成，则解锁当前级别
+          level.unlocked = completedIds.includes(this.levels[index - 1].id);
+        }
+        
+        level.completed = completedIds.includes(level.id);
+        level.rating = ratingMap[level.id.toString()] || '';
+      });
+      
+      // 默认选中第一个解锁的级别
+      const firstUnlockedLevel = this.levels.find(level => level.unlocked);
+      if (firstUnlockedLevel) {
+        this.selectedLevel = firstUnlockedLevel.id;
+      }
+    } catch (error) {
+      console.error('初始化级别失败:', error);
+      // 默认第一个级别解锁
+      this.levels[0].unlocked = true;
+      // 默认选中第一个级别
+      this.selectedLevel = this.levels[0].id;
+    }
+  }
+  
+  // 完成级别
+  async completeLevel(levelId: number, score: number) {
+    if (!this.dataPreferences) return;
+    
+    try {
+      const completedLevels = await this.dataPreferences.get('completedLevels', '[]') as string;
+      const completedIds = JSON.parse(completedLevels) as number[];
+      
+      if (!completedIds.includes(levelId)) {
+        completedIds.push(levelId);
+        await this.dataPreferences.put('completedLevels', JSON.stringify(completedIds));
+      }
+      
+      // 计算评级
+      const level = this.levels.find(l => l.id === levelId);
+      if (level) {
+        const accuracy = (score / (level.wordCount * 10)) * 100;
+        let rating = 'C';
+        if (accuracy >= 95) rating = 'SSS';
+        else if (accuracy >= 90) rating = 'SS';
+        else if (accuracy >= 85) rating = 'S';
+        else if (accuracy >= 80) rating = 'A';
+        else if (accuracy >= 70) rating = 'B';
+        
+        // 保存评级
+        const ratings = await this.dataPreferences.get('levelRatings', '{}') as string;
+        const ratingMap = JSON.parse(ratings) as Record<string, string>;
+        ratingMap[levelId.toString()] = rating;
+        await this.dataPreferences.put('levelRatings', JSON.stringify(ratingMap));
+        
+        // 更新级别状态
+        level.completed = true;
+        level.rating = rating;
+        
+        // 解锁下一个级别
+        const nextLevelIndex = this.levels.findIndex(l => l.id === levelId) + 1;
+        if (nextLevelIndex < this.levels.length) {
+          this.levels[nextLevelIndex].unlocked = true;
+        }
+      }
+    } catch (error) {
+      console.error('完成级别失败:', error);
     }
   }
 
@@ -89,12 +204,21 @@ export struct PkArena {
   }
 
   // 开始游戏
-  startGame() {
+  async startGame(levelId: number) {
+    const level = this.levels.find(l => l.id === levelId);
+    if (!level || !level.unlocked) {
+      return;
+    }
+    
+    this.selectedLevel = levelId;
+    this.isLoading = true;
+    await this.loadQuestions(level.wordCount);
     this.isGameStarted = true;
     this.isGameEnded = false;
+    this.showLevelSelection = false;
     this.currentQuestion = 0;
     this.score = 0;
-    this.timeLeft = 0;
+    this.timeLeft = level.timeLimit;
     this.progress = 0;
   }
 
@@ -139,37 +263,44 @@ export struct PkArena {
   }
 
   // 结束游戏
-  endGame() {
+  async endGame() {
     this.stopTimer();
     this.isGameEnded = true;
     this.isGameStarted = false;
     this.progress = 100;
+    
+    // 完成级别
+    if (this.selectedLevel > 0) {
+      await this.completeLevel(this.selectedLevel, this.score);
+    }
   }
 
   // 重新开始
   restartGame() {
     this.isGameStarted = false;
     this.isGameEnded = false;
+    this.showLevelSelection = true;
     this.currentQuestion = 0;
     this.score = 0;
-    this.timeLeft = 30;
+    this.timeLeft = 0;
     this.selectedAnswer = -1;
     this.showResult = false;
     this.progress = 0;
+    this.selectedLevel = -1;
     this.stopTimer();
   }
 
   aboutToAppear() {
-    this.loadQuestions();
+    this.initLevels();
   }
 
   build() {
     Column() {
-      if (this.isLoading) {
+      if (this.isLoading && !this.showLevelSelection) {
         this.loadingScreen()
-      } else if (!this.isGameStarted && !this.isGameEnded) {
-        // 开始界面 - 参考图片样式
-        this.startScreen()
+      } else if (this.showLevelSelection) {
+        // 级别选择界面
+        this.levelSelectionScreen()
       } else if (this.isGameStarted && !this.isGameEnded) {
         // 游戏界面
         this.gameScreen()
@@ -198,132 +329,169 @@ export struct PkArena {
   }
 
   @Builder
-  startScreen() {
+  levelSelectionScreen() {
     Column() {
-      // 主卡片容器
-      Column() {
-        // 大脑图标
-        Column() {
-          SymbolGlyph($r('sys.symbol.square_and_pencil_fill'))
-            .fontSize(60)
-            .fontColor([$r('app.color.text_primary')])
-        }
-        .margin({ bottom: 20 })
+      // 导航栏
+      Row() {
+        // Button('←')
+        //   .fontSize(20)
+        //   .fontColor($r('app.color.text_primary'))
+        //   .backgroundColor(Color.Transparent)
+        //   .margin({ right: 12 })
+        //   .onClick(() => router.back())
 
-        // 标题
-        Text('东北话水平测试')
-          .fontSize(26)
+        Text('挑战竞技场')
+          .fontSize(18)
           .fontWeight(FontWeight.Bold)
           .fontColor($r('app.color.text_primary'))
-          .margin({ bottom: 12 })
-
-        // 描述
-        Text('测试你对东北话的理解程度,挑战你的东北话知识,看看你能得多少分!')
-          .fontSize(16)
-          .fontColor($r('app.color.text_primary'))
-          .textAlign(TextAlign.Center)
-          .lineHeight(20)
-          .margin({ bottom: 32 })
-
-        // 统计信息
-        Row() {
-          // 题目数量
-          Column() {
-            Text('10')
-              .fontSize(20)
-              .fontWeight(FontWeight.Bold)
-              .fontColor($r('app.color.text_primary'))
-              .margin({ bottom: 4 })
-            Text('题目数量')
-              .fontSize(12)
-              .fontColor($r('app.color.text_primary'))
-          }
           .flexGrow(1)
-          .alignItems(HorizontalAlign.Center)
-
-          // 满分
-          Column() {
-            Text('100')
-              .fontSize(20)
-              .fontWeight(FontWeight.Bold)
-              .fontColor($r('app.color.text_primary'))
-              .margin({ bottom: 4 })
-            Text('满分')
-              .fontSize(12)
-              .fontColor($r('app.color.text_primary'))
-          }
-          .flexGrow(1)
-          .alignItems(HorizontalAlign.Center)
-
-          // 难度
-          Column() {
-            Text('中级')
-              .fontSize(20)
-              .fontWeight(FontWeight.Bold)
-              .fontColor($r('app.color.text_primary'))
-              .margin({ bottom: 4 })
-            Text('难度')
-              .fontSize(12)
-              .fontColor($r('app.color.text_primary'))
-          }
-          .flexGrow(1)
-          .alignItems(HorizontalAlign.Center)
-        }
-        .width('100%')
-        .margin({ bottom: 24 })
-
-        // 进度条
-        Column() {
-          Row() {
-            Text('完成进度')
-              .fontSize(14)
-              .fontColor($r('app.color.text_primary'))
-            Text(`${this.progress}%`)
-              .fontSize(14)
-              .fontColor($r('app.color.text_secondary'))
-          }
-          .width('100%')
-          .justifyContent(FlexAlign.SpaceBetween)
-          .margin({ bottom: 8 })
-
-          Progress({ value: this.progress })
-            .width('100%')
-            .height(8)
-            .color($r('app.color.text_primary'))
-            .backgroundColor($r('app.color.text_primary'))
-        }
-        .width('100%')
-        .margin({ bottom: 32 })
-
-        // 开始挑战按钮
-        Button() {
-          Row() {
-            // Text('▶')
-            //   .fontSize(16)
-            //   .fontColor($r('app.color.text_primary'))
-            //   .margin({ right: 8 })
-            Text('开始挑战')
-              .fontSize(16)
-              .fontWeight(FontWeight.Bold)
-              .fontColor($r('app.color.text_secondary'))
-          }
-        }
-        .width('100%')
-        .height(50)
-        .backgroundColor($r('app.color.small_card_bg'))
-        .borderRadius(25)
-        .onClick(() => this.startGame())
       }
-      .backgroundColor($r('app.color.CultureCard_bg'))
-      .padding(32)
-      .borderRadius(20)
-      .margin({ left: 20, right: 20 })
-      .shadow({ radius: 12, color: '#20000000', offsetX: 0, offsetY: 4 })
+      .width('100%')
+      .height(56)
+      .padding({ left: 16, right: 16 })
+      .backgroundColor($r('app.color.card_bg'))
+      .justifyContent(FlexAlign.Center)
+      .alignItems(VerticalAlign.Center)
+
+      Row(){
+        Image($r('app.media.gametitle'))
+          // .height(150)
+          .width('100%')
+          .borderRadius(16)
+      }
+      .justifyContent(FlexAlign.Center)
+      .padding(16)
+      .borderRadius(16)
+
+
+      Scroll() {
+        Column() {
+          // 级别网格 - 3x3布局
+          Grid() {
+            ForEach(this.levels, (level: Level) => {
+              GridItem() {
+                this.buildLevelCard(level)
+              }
+            }, (level: Level) => level.id.toString())
+          }
+          .columnsTemplate('1fr 1fr 1fr')
+          // .rowsTemplate('1fr 1fr 1fr')
+          .columnsGap(16)
+          .rowsGap(16)
+          .width('100%')
+          .padding({ left: 16, right: 16, top: 15, bottom: 15 })
+
+          // 开始挑战按钮 - 始终显示
+          Button() {
+            Row() {
+              Text('开始挑战')
+                .fontSize(16)
+                .fontWeight(FontWeight.Bold)
+                .fontColor(Color.White)
+              Text('50')
+                .fontSize(14)
+                .fontColor(Color.White)
+                .margin({ left: 8 })
+            }
+          }
+          .width('85%')
+          .height(45)
+          .backgroundColor(
+            this.selectedLevel > 0
+              ? $r('app.color.warm_coral')
+              : $r('app.color.forbid')
+          )
+          .borderRadius(25)
+          .margin({ top: 15, bottom: 15 })
+          .enabled(this.selectedLevel > 0)
+          .opacity(this.selectedLevel > 0 ? 1 : 0.6)
+          .onClick(() => {
+            if (this.selectedLevel > 0) {
+              this.startGame(this.selectedLevel);
+            }
+          })
+        }
+        .width('100%')
+      }
+      .layoutWeight(1)
+      .width('100%')
     }
     .width('100%')
     .height('100%')
-    .justifyContent(FlexAlign.Center)
+  }
+
+  @Builder
+  buildLevelCard(level: Level) {
+    Column() {
+      // 圆形卡片
+      Stack() {
+        // 圆形背景
+        Column() {
+          Blank()
+        }
+        .width(100)
+        .height(100)
+        .backgroundColor(
+          this.selectedLevel === level.id
+            ? $r('app.color.card_bg')
+            : level.unlocked
+              ? $r('app.color.bg_forth')
+              : $r('app.color.bg_forth')
+        )
+        .borderRadius(50)
+        .border({
+          width: this.selectedLevel === level.id ? 4 : 0,
+          color: this.selectedLevel === level.id ? $r('app.color.bright_green') : Color.Transparent,
+          style: BorderStyle.Solid
+        })
+
+        // 内容
+        Column() {
+          if (level.rating && level.rating.length > 0) {
+            // 评级徽章 - 显示在圆形上方
+            Text(level.rating)
+              .fontSize(11)
+              .fontWeight(FontWeight.Bold)
+              .fontColor(Color.White)
+              .backgroundColor($r('app.color.warm_coral'))
+              .padding({ left: 8, right: 8, top: 3, bottom: 3 })
+              .borderRadius(10)
+              .margin({ bottom: 8 })
+          }
+
+          // 级别名称
+          Text(level.name)
+            .fontSize(18)
+            .fontWeight(FontWeight.Bold)
+            .fontColor(
+              this.selectedLevel === level.id || level.unlocked
+                ? Color.White
+                : $r('app.color.text_secondary')
+            )
+
+          // 锁定图标
+          if (!level.unlocked) {
+            Text('🔒')
+              .fontSize(18)
+              .margin({ top: 6 })
+          }
+        }
+        .width('100%')
+        .height('100%')
+        .justifyContent(FlexAlign.Center)
+        .alignItems(HorizontalAlign.Center)
+      }
+      .width(100)
+      .height(100)
+      .onClick(() => {
+        if (level.unlocked) {
+          this.selectedLevel = this.selectedLevel === level.id ? -1 : level.id;
+        }
+      })
+
+    }
     .alignItems(HorizontalAlign.Center)
+    .width('100%')
   }
 
   @Builder
@@ -331,7 +499,7 @@ export struct PkArena {
     Column() {
       // 顶部信息栏
       Row() {
-        Text(`题目 ${this.currentQuestion + 1}/10`)
+        Text(`题目 ${this.currentQuestion + 1}/${this.questions.length}`)
           .fontSize(16)
           .fontColor($r('app.color.text_secondary'))
           .fontWeight(FontWeight.Medium)

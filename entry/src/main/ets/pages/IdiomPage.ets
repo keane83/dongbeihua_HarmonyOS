@@ -282,14 +282,21 @@ export struct IdiomPage {
 
       // 搜索栏
       this.buildSearchBar()
-      
-      if (this.isLoading) {
-        this.buildLoadingScreen()
-      } else if (this.gameMode === 'match') {
-        this.buildMatchGame()
-      } else {
-        this.buildBrowseMode()
+
+      Column(){
+        if (this.isLoading) {
+          this.buildLoadingScreen()
+        } else if (this.gameMode === 'match') {
+          this.buildMatchGame()
+        } else {
+          this.buildBrowseMode()
+        }
+        Blank()
+          .height(500)
+          .margin(100)
       }
+      .padding({bottom:60})
+
     }
     .width('100%')
     .height('100%')
@@ -384,7 +391,7 @@ export struct IdiomPage {
 
     }
     .width('100%')
-    .margin({ bottom: 2 })
+    .margin({ bottom: 5 })
   }
 
   @Builder
@@ -407,26 +414,26 @@ export struct IdiomPage {
           .fontWeight(FontWeight.Bold)
           .fontColor($r('app.color.text_secondary'))
           .textAlign(TextAlign.Center)
-          .margin({ bottom: 8 })
+          .margin({ bottom: 20 })
           .border({color : $r('app.color.text_secondary') , width : 2})
 
         Text('——————————')
           .fontSize(16)
           .fontColor($r('app.color.text_secondary'))
-          .margin({ bottom: 8 })
+          .margin({ bottom: 20 })
 
         Text(idiom.back)
           .fontSize(16)
           .fontColor($r('app.color.text_secondary'))
           .fontWeight(FontWeight.Medium)
           .textAlign(TextAlign.Center)
-          .margin({ bottom: 12 })
+          .margin({ bottom: 20 })
       }
       .width('100%')
       .padding(16)
       .backgroundColor($r('app.color.small_card_bg'))
       .borderRadius(12)
-      .margin({ bottom: 8 })
+      .margin({ bottom: 20 })
 
       // 解释
       Column() {
@@ -436,13 +443,13 @@ export struct IdiomPage {
           .lineHeight(20)
       }
       .width('100%')
-      .margin({ bottom: 16 })
+      .margin({ bottom: 15 })
     }
     .width('100%')
     .padding(16)
     .backgroundColor($r('app.color.card_bg'))
     .borderRadius(16)
-    .margin({ bottom: 12 })
+    .margin({ bottom: 30 })
   }
 
   @Builder
@@ -483,7 +490,7 @@ export struct IdiomPage {
     .padding(16)
     .backgroundColor($r('app.color.card_bg'))
     .borderRadius(50)
-    .margin({ bottom: 10 })
+    .margin({ bottom: 20 })
     .justifyContent(FlexAlign.Center)
   }
   
@@ -503,7 +510,7 @@ export struct IdiomPage {
         .fontSize(24)
         .fontWeight(FontWeight.Bold)
         .fontColor($r('app.color.bg_third'))
-        .margin({ bottom: 16 })
+        .margin({ bottom: 26 })
       
       Text(`最终得分: ${this.gameScore}`)
         .fontSize(18)

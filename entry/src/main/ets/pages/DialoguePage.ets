@@ -99,11 +99,13 @@ export struct DialoguePage {
     Column() {
       // 顶部标题栏
       this.buildHeader()
-      
-      if (this.isLoading) {
-        this.buildLoadingScreen()
-      } else if (this.currentDialogue) {
-        this.buildDialogueContent()
+
+      Scroll(){
+        if (this.isLoading) {
+          this.buildLoadingScreen()
+        } else if (this.currentDialogue) {
+          this.buildDialogueContent()
+        }
       }
     }
     .width('100%')
@@ -176,12 +178,13 @@ export struct DialoguePage {
         this.buildTestCard()
       }
       .width('100%')
-      .padding(8)
+      .padding(16)
       .backgroundColor($r('app.color.small_card_bg'))
+
+      Blank().height(100)
 
     }
     .width('100%')
-    .height('100%')
 
   }
 
@@ -242,7 +245,7 @@ export struct DialoguePage {
     .backgroundColor($r('app.color.card_bg'))
     .borderRadius(16)
     .padding(8)
-    .margin({ bottom: 10 })
+    .margin({ bottom: 30 })
   }
 
   @Builder
@@ -298,7 +301,7 @@ export struct DialoguePage {
     .borderRadius(16)
     .padding(8)
     .borderRadius(12)
-    .margin({ bottom: 16 })
+    .margin({ bottom: 30 })
   }
 
   @Builder
@@ -365,7 +368,7 @@ export struct DialoguePage {
     .borderRadius(16)
     // .padding(10)
     .borderRadius(12)
-    .margin({ bottom: 8 })
+    .margin({ bottom: 30 })
   }
 
 }
